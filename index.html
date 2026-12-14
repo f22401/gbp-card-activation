@@ -80,7 +80,7 @@
     .text-link { border: 0; background: none; color: var(--blue); font-weight: 750; font-size: 12px; cursor: pointer; }
 
     .card-picker { margin-bottom: 20px; }
-    .card-options { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; padding: 4px 20px 20px; }
+    .card-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding: 4px 20px 20px; }
     .card-option {
       display: flex; flex-direction: column; gap: 8px; min-height: 124px;
       padding: 15px; border: 1px solid var(--line); border-radius: 12px;
@@ -202,7 +202,7 @@
     <aside class="sidebar">
       <div class="brand">
         <span class="brand-mark" aria-hidden="true">▦</span>
-        <span class="brand-name">Cardly</span>
+        <span class="brand-name">Global Business Pay</span>
       </div>
       <nav class="nav" aria-label="Main navigation">
         <a class="active" href="#"><span class="nav-icon">⌂</span><span>Overview</span></a>
@@ -212,7 +212,7 @@
       </nav>
       <div class="profile">
         <div class="avatar">D</div>
-        <div><strong>Donald</strong><span>Personal account</span></div>
+        <div><strong>Donald</strong><span>Business account</span></div>
       </div>
     </aside>
 
@@ -242,23 +242,33 @@
           <div class="card-options" role="radiogroup" aria-labelledby="card-picker-title">
             <label class="card-option unavailable">
               <div class="card-option-top"><strong>Basic Premium</strong><span class="availability unavailable">Unavailable</span></div>
-              <span class="card-option-note">This card is not currently offered.</span>
+              <span class="card-option-note">$45 · This card is not currently offered.</span>
               <input type="radio" name="card-choice" value="basic-premium" disabled aria-label="Basic Premium card unavailable">
             </label>
             <label class="card-option selected">
-              <div class="card-option-top"><strong>Gold Visa</strong><span class="availability available">Available</span></div>
-              <span class="card-option-note">Ready to use with your account.</span>
-              <input type="radio" name="card-choice" value="gold-visa" checked aria-label="Gold Visa card available">
+              <div class="card-option-top"><strong>Gold Visa</strong><span class="availability available">Active</span></div>
+              <span class="card-option-note">$110 · Active on your account.</span>
+              <input type="radio" name="card-choice" value="gold-visa" checked aria-label="Gold Visa card active">
+            </label>
+            <label class="card-option">
+              <div class="card-option-top"><strong>Premium Visa</strong><span class="availability available">Available</span></div>
+              <span class="card-option-note">$145 · Ready to activate.</span>
+              <input type="radio" name="card-choice" value="premium-visa" aria-label="Premium Visa card available">
+            </label>
+            <label class="card-option">
+              <div class="card-option-top"><strong>World Visa</strong><span class="availability available">Active</span></div>
+              <span class="card-option-note">$183 · Active on your account.</span>
+              <input type="radio" name="card-choice" value="world-visa" aria-label="World Visa card active">
             </label>
             <label class="card-option unavailable">
-              <div class="card-option-top"><strong>Elite World</strong><span class="availability unavailable">Unavailable</span></div>
-              <span class="card-option-note">This card is not currently offered.</span>
-              <input type="radio" name="card-choice" value="elite-world" disabled aria-label="Elite World card unavailable">
+              <div class="card-option-top"><strong>World Elite Visa</strong><span class="availability unavailable">Unavailable</span></div>
+              <span class="card-option-note">$200 · This card is not currently offered.</span>
+              <input type="radio" name="card-choice" value="world-elite-visa" disabled aria-label="World Elite Visa card unavailable">
             </label>
             <label class="card-option unavailable">
-              <div class="card-option-top"><strong>Business Visa World</strong><span class="availability unavailable">Unavailable</span></div>
-              <span class="card-option-note">This card is not currently offered.</span>
-              <input type="radio" name="card-choice" value="business-visa-world" disabled aria-label="Business Visa World card unavailable">
+              <div class="card-option-top"><strong>Business Visa</strong><span class="availability unavailable">Unavailable</span></div>
+              <span class="card-option-note">$179 · This card is not currently offered.</span>
+              <input type="radio" name="card-choice" value="business-visa" disabled aria-label="Business Visa card unavailable">
             </label>
           </div>
         </section>
@@ -334,5 +344,28 @@
      aria-label="Chat with us on WhatsApp">
     <span aria-hidden="true">◉</span>
   </a>
+  <script>
+    const cardDetails = {
+      "gold-visa": { title: "Gold Visa", type: "GOLD VISA", number: "4821", status: "Active" },
+      "premium-visa": { title: "Premium Visa", type: "PREMIUM VISA", number: "6240", status: "Available" },
+      "world-visa": { title: "World Visa", type: "WORLD VISA", number: "9018", status: "Active" }
+    };
+
+    document.querySelectorAll('input[name="card-choice"]:not(:disabled)').forEach((input) => {
+      input.addEventListener("change", () => {
+        document.querySelectorAll(".card-option").forEach((option) => {
+          option.classList.toggle("selected", option.contains(input));
+        });
+
+        const details = cardDetails[input.value];
+        if (!details) return;
+        document.querySelector("#card-title").textContent = `${details.title} card`;
+        document.querySelector(".card-type").textContent = details.type;
+        document.querySelector(".card-number").textContent = `••••  ••••  ••••  ${details.number}`;
+        document.querySelector(".status").innerHTML =
+          `<span class="status-dot"></span>${details.status}`;
+      });
+    });
+  </script>
 </body>
 </html>
