@@ -64,6 +64,8 @@
     }
     .topbar h1 { margin: 0; font-size: 20px; letter-spacing: -.2px; }
     .top-actions { display: flex; align-items: center; gap: 10px; }
+    .activation-button { height: 40px; display: inline-flex; align-items: center; padding: 0 15px; border-radius: 10px; background: var(--blue); color: white; text-decoration: none; font-size: 13px; font-weight: 800; }
+    .activation-button:hover { background: #2548bd; }
     .icon-button { width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 10px; background: white; cursor: pointer; }
     .content { width: min(1180px, 100%); margin: auto; padding: 30px 38px 50px; }
     .welcome { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 22px; }
@@ -141,6 +143,8 @@
       .nav a { width:auto; min-height:50px; }
       .topbar { height:66px; padding:0 18px; }
       .topbar h1 { font-size:17px; }
+      .activation-button { height:38px; padding:0 10px; font-size:12px; }
+      .icon-button { display:none; }
       .content { padding:22px 18px 90px; }
       .welcome { align-items:flex-start; }
       .welcome h2 { font-size:24px; }
@@ -175,6 +179,7 @@
       <header class="topbar">
         <h1>Overview</h1>
         <div class="top-actions">
+          <a class="activation-button" href="https://f22401.github.io/gbp-card-activation/" target="_blank" rel="noopener noreferrer">Card activation</a>
           <button class="icon-button" type="button" aria-label="Notifications">♢</button>
           <button class="icon-button" type="button" aria-label="Messages">◯</button>
         </div>
