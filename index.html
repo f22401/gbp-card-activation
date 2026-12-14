@@ -99,7 +99,7 @@
     .card-option.unavailable .card-option-note { color: #8290a0; }
 
     .payment-card {
-      position: relative; min-height: 270px; margin: 0 20px 20px;
+      position: relative; min-height: 240px; margin: 0 20px 20px;
       overflow: hidden; border-radius: 18px; color: white;
       background: linear-gradient(135deg, #3157d5 0%, #5a73df 58%, #839af1 100%);
       padding: 28px;
@@ -108,17 +108,13 @@
     .card-top { display:flex; justify-content:space-between; align-items:center; }
     .card-type { font-size:13px; font-weight:800; letter-spacing:.8px; }
     .chip { width:42px; height:32px; border-radius:8px; background:linear-gradient(135deg,#f6d98d,#cda84c); border:1px solid rgba(255,255,255,.5); }
-    .balance-label { margin-top: 42px; color:#dfe5ff; font-size:13px; }
-    .balance { margin-top:2px; font-size:38px; line-height:1.15; font-weight:800; letter-spacing:-1px; }
+    .cardholder { display:flex; flex-direction:column; gap:3px; margin-top:52px; }
+    .cardholder span { color:#dfe5ff; font-size:11px; font-weight:700; letter-spacing:1px; text-transform:uppercase; }
+    .cardholder strong { font-size:18px; letter-spacing:.4px; }
     .card-bottom { position:absolute; left:28px; right:28px; bottom:24px; display:flex; justify-content:space-between; align-items:flex-end; }
     .card-number { font-size:15px; letter-spacing:2px; }
     .status { display:inline-flex; align-items:center; gap:7px; border-radius:999px; padding:7px 10px; background:rgba(255,255,255,.14); font-size:12px; }
     .status-dot { width:7px; height:7px; border-radius:50%; background:#66e8b3; }
-
-    .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:0 20px 20px; }
-    .stat { border:1px solid var(--line); border-radius:12px; padding:14px 15px; }
-    .stat-label { color:var(--muted); font-size:12px; }
-    .stat-value { margin-top:3px; font-size:18px; font-weight:800; }
 
     .side-stack { display:grid; gap:20px; }
     .quick-actions { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; padding:4px 20px 20px; }
@@ -189,9 +185,7 @@
       .date-pill { display:none; }
       .card-options { gap:8px; padding:4px 14px 14px; }
       .card-option { min-height:120px; padding:12px; }
-      .payment-card { min-height:245px; }
-      .balance { font-size:32px; }
-      .stats { grid-template-columns:1fr; }
+      .payment-card { min-height:230px; }
       .chat-launcher { right:18px; bottom:82px; }
       .chat-launcher::after { display:none; }
       footer { margin:20px 18px 0; }
@@ -215,8 +209,8 @@
         <a href="#security"><span class="nav-icon">◉</span><span>Security</span></a>
       </nav>
       <div class="profile">
-        <div class="avatar">AM</div>
-        <div><strong>Alex Morgan</strong><span>Personal account</span></div>
+        <div class="avatar">D</div>
+        <div><strong>Donald</strong><span>Personal account</span></div>
       </div>
     </aside>
 
@@ -233,7 +227,7 @@
       <div class="content">
         <div class="welcome">
           <div>
-            <h2>Good morning, Alex</h2>
+            <h2>Good morning, Donald</h2>
             <p>Here’s what’s happening with your cards.</p>
           </div>
           <div class="date-pill">Monday, 14 December</div>
@@ -278,17 +272,11 @@
                 <span class="card-type">GOLD VISA</span>
                 <span class="chip" aria-hidden="true"></span>
               </div>
-              <div class="balance-label">Available balance</div>
-              <div class="balance">£2,840.50</div>
+              <div class="cardholder"><span>Cardholder</span><strong>Donald</strong></div>
               <div class="card-bottom">
                 <span class="card-number">•••• &nbsp;•••• &nbsp;•••• &nbsp;4821</span>
                 <span class="status"><span class="status-dot"></span>Active</span>
               </div>
-            </div>
-            <div class="stats">
-              <div class="stat"><div class="stat-label">Monthly spend</div><div class="stat-value">£486.20</div></div>
-              <div class="stat"><div class="stat-label">Card limit</div><div class="stat-value">£5,000</div></div>
-              <div class="stat"><div class="stat-label">Available credit</div><div class="stat-value">£2,159.80</div></div>
             </div>
           </section>
 
