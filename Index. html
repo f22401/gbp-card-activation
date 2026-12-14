@@ -1,0 +1,68 @@
+‎
+Original file line number	Diff line number	Diff line change
+@@ -0,0 +1,5 @@
+Comment view
+Comment on line R1
+f22401 commented 7 hours ago
+@f22401
+f22401
+7h ago
+Owner
+Author
+<!doctype html>
+
+<title>Card Information & Support Guide</title> <style> :root{--navy:#102a43;--blue:#1769aa;--pale:#edf5fb;--ink:#183247;--muted:#5d7182;--line:#dce6ee;--white:#fff} *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);line-height:1.6;background:#f6f9fc} a{color:var(--blue)} .wrap{width:min(1080px,92%);margin:auto} header{background:var(--navy);color:white;padding:18px 0} .top{display:flex;align-items:center;justify-content:space-between;gap:16px} .brand{font-weight:750;letter-spacing:.2px;font-size:1.05rem}.brand span{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#2b83c6;margin-right:9px} nav{display:flex;gap:20px;flex-wrap:wrap}nav a{color:#eaf4fc;text-decoration:none;font-size:.94rem} .hero{background:linear-gradient(135deg,#102a43,#1769aa);color:white;padding:66px 0 58px} .eyebrow{text-transform:uppercase;letter-spacing:1.5px;font-size:.76rem;font-weight:700;color:#c8e5fa} h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.12;max-width:760px;margin:12px 0} .hero p{max-width:680px;color:#e4f0f8;font-size:1.08rem} .notice{background:#fff7e6;border:1px solid #f2d69a;color:#684b10;border-radius:12px;padding:15px 17px;margin:24px auto} .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px} .btn{display:inline-block;padding:11px 17px;border-radius:9px;text-decoration:none;font-weight:700} .primary{background:white;color:var(--navy)}.secondary{border:1px solid #c7dfef;color:white} main{padding:34px 0 60px}.section-title{font-size:1.65rem;margin:0 0 8px;color:var(--navy)} .intro{color:var(--muted);margin:0 0 22px} .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px} .card{background:white;border:1px solid var(--line);border-radius:14px;padding:21px;box-shadow:0 5px 18px rgba(16,42,67,.04)} .icon{font-size:1.5rem}.card h3{margin:8px 0 6px;color:var(--navy)}.card p{margin:0;color:var(--muted)} .steps{counter-reset:item;display:grid;gap:12px;margin-top:18px} .step{background:white;border:1px solid var(--line);border-radius:12px;padding:16px 18px} .step strong{color:var(--navy)} .faq{border-bottom:1px solid var(--line);padding:15px 0}.faq h3{font-size:1rem;margin:0 0 5px}.faq p{margin:0;color:var(--muted)} .contact{background:var(--pale);border:1px solid #d4e7f5;border-radius:16px;padding:24px;margin-top:30px} footer{background:#0b2033;color:#d5e2ec;padding:25px 0;font-size:.9rem} footer p{margin:5px 0} @media(max-width:760px){.top{align-items:flex-start;flex-direction:column}nav{gap:12px}.hero{padding:48px 0}.grid{grid-template-columns:1fr}} </style>
+▣Card Information Guide
+InformationCard safetyFAQsContact
+Independent information resource
+Understand your card. Keep your account secure.
+Find general guidance about payment-card support, account safety, and the right way to contact the organization that issued your card.
+
+Explore information Security guidance
+Important disclosure: This is an independent information and demonstration website. It is not an official bank, card issuer, payment processor, or card-activation portal. It cannot activate cards, access accounts, verify balances, or release funds.
+Card information
+For accurate account-specific help, always use the contact details printed on your card or published on your issuer's verified website.
+
+▤
+Card status
+Check whether your card is active, blocked, expired, or awaiting delivery through your card issuer's official app or support channel.
+
+↗
+Activation guidance
+Follow only the activation instructions supplied directly by your verified card issuer. This website does not perform activation.
+
+◷
+Transactions
+Review transactions in your issuer's official account portal. Report unfamiliar transactions promptly using its verified contact details.
+
+Protect your card and account
+A legitimate support representative should never need your secret credentials.
+
+Never share your PIN, password, or one-time passcode.
+Do not send these details by chat, email, or phone.
+Never share your full card number or CVV on this page.
+This website has no card-entry or payment form.
+Be cautious of advance-fee requests.
+Do not pay an individual to unlock a balance or guarantee a withdrawal. Verify any legitimate fee directly with the issuer.
+Use verified contact details.
+Open the issuer's website by typing its known address yourself or use the phone number printed on your card.
+Frequently asked questions
+Can this website activate my card?
+No. It is an independent information page and has no connection to card-processing or banking systems.
+
+Can I pay an activation fee here?
+No. This website does not collect payments. Verify any fee directly with your card issuer before paying anyone.
+
+Can this website confirm a withdrawal or account balance?
+No. Only your verified financial institution can confirm account balances, transactions, and withdrawals.
+
+Where should I ask for help?
+Contact the issuer using the official app, the phone number on your card, or its independently verified website.
+
+Need account-specific assistance?
+Contact your card issuer directly through its verified support channel. Do not send card numbers, passwords, PINs, CVVs, seed phrases, or one-time codes to this website or to anyone claiming they can activate a card for a fee.
+
+Card Information Guide — Independent educational demonstration.
+
+Not affiliated with or endorsed by any bank, card network, or payment provider. No card activation, payment collection, account access, or financial services are offered.
+
