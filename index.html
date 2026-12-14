@@ -273,91 +273,22 @@
           <div class="date-pill">Monday, 14 December</div>
         </div>
 
-        <section class="card card-picker" aria-labelledby="card-picker-title">
-          <div class="card-header">
-            <h3 id="card-picker-title">Choose a card</h3>
-          </div>
-          <div class="card-options" role="radiogroup" aria-labelledby="card-picker-title">
-            <label class="card-option unavailable">
-              <span class="mini-card mini-card--basic">
-                <span class="mini-card-top"><span class="mini-card-brand">GBP</span><span class="mini-chip" aria-hidden="true"></span></span>
-                <span class="mini-card-bottom"><span class="mini-card-type">BASIC PREMIUM</span><span class="mini-card-number">•••• 1045</span></span>
-              </span>
-              <span class="card-option-details">
-                <span class="card-option-heading"><strong>Basic Premium</strong><input type="radio" name="card-choice" value="basic-premium" disabled aria-label="Basic Premium card unavailable"></span>
-                <span class="card-option-bottom"><span class="availability unavailable">Unavailable</span><span class="card-price">$45</span></span>
-              </span>
-            </label>
-            <label class="card-option selected">
-              <span class="mini-card mini-card--gold">
-                <span class="mini-card-top"><span class="mini-card-brand">GBP</span><span class="mini-chip" aria-hidden="true"></span></span>
-                <span class="mini-card-bottom"><span class="mini-card-type">GOLD VISA</span><span class="mini-card-number">•••• 4821</span></span>
-              </span>
-              <span class="card-option-details">
-                <span class="card-option-heading"><strong>Gold Visa</strong><input type="radio" name="card-choice" value="gold-visa" checked aria-label="Gold Visa card active"></span>
-                <span class="card-option-bottom"><span class="availability available">Active</span><span class="card-price">$110</span></span>
-              </span>
-            </label>
-            <label class="card-option">
-              <span class="mini-card mini-card--premium">
-                <span class="mini-card-top"><span class="mini-card-brand">GBP</span><span class="mini-chip" aria-hidden="true"></span></span>
-                <span class="mini-card-bottom"><span class="mini-card-type">PREMIUM VISA</span><span class="mini-card-number">•••• 6240</span></span>
-              </span>
-              <span class="card-option-details">
-                <span class="card-option-heading"><strong>Premium Visa</strong><input type="radio" name="card-choice" value="premium-visa" aria-label="Premium Visa card available"></span>
-                <span class="card-option-bottom"><span class="availability available">Available</span><span class="card-price">$145</span></span>
-              </span>
-            </label>
-            <label class="card-option">
-              <span class="mini-card mini-card--world">
-                <span class="mini-card-top"><span class="mini-card-brand">GBP</span><span class="mini-chip" aria-hidden="true"></span></span>
-                <span class="mini-card-bottom"><span class="mini-card-type">WORLD VISA</span><span class="mini-card-number">•••• 9018</span></span>
-              </span>
-              <span class="card-option-details">
-                <span class="card-option-heading"><strong>World Visa</strong><input type="radio" name="card-choice" value="world-visa" aria-label="World Visa card active"></span>
-                <span class="card-option-bottom"><span class="availability available">Active</span><span class="card-price">$183</span></span>
-              </span>
-            </label>
-            <label class="card-option unavailable">
-              <span class="mini-card mini-card--elite">
-                <span class="mini-card-top"><span class="mini-card-brand">GBP</span><span class="mini-chip" aria-hidden="true"></span></span>
-                <span class="mini-card-bottom"><span class="mini-card-type">WORLD ELITE</span><span class="mini-card-number">•••• 0000</span></span>
-              </span>
-              <span class="card-option-details">
-                <span class="card-option-heading"><strong>World Elite Visa</strong><input type="radio" name="card-choice" value="world-elite-visa" disabled aria-label="World Elite Visa card unavailable"></span>
-                <span class="card-option-bottom"><span class="availability unavailable">Unavailable</span><span class="card-price">$200</span></span>
-              </span>
-            </label>
-            <label class="card-option unavailable">
-              <span class="mini-card mini-card--business">
-                <span class="mini-card-top"><span class="mini-card-brand">GBP</span><span class="mini-chip" aria-hidden="true"></span></span>
-                <span class="mini-card-bottom"><span class="mini-card-type">BUSINESS VISA</span><span class="mini-card-number">•••• 0000</span></span>
-              </span>
-              <span class="card-option-details">
-                <span class="card-option-heading"><strong>Business Visa</strong><input type="radio" name="card-choice" value="business-visa" disabled aria-label="Business Visa card unavailable"></span>
-                <span class="card-option-bottom"><span class="availability unavailable">Unavailable</span><span class="card-price">$179</span></span>
-              </span>
-            </label>
-          </div>
-        </section>
-
         <div class="dashboard-grid">
           <section class="card" id="card-information" aria-labelledby="card-title">
             <div class="card-header">
-              <h3 id="card-title">Gold Visa card</h3>
-              <button class="activation-button" id="activate-card" type="button" disabled>Already active</button>
+              <h3 id="card-title">Visa card</h3>
+              <a class="activation-button" href="https://usa.visa.com/support/consumer/card-verification.html" target="_blank" rel="noopener noreferrer">Check official status</a>
             </div>
-            <p class="activation-hint">Select an available card above to try the activation demo.</p>
-            <p class="activation-result" id="activation-result" role="status" aria-live="polite" hidden></p>
+            <p class="activation-hint">This page does not activate cards or access provider records. Visa is the card network; your issuing bank controls card activation and transaction history.</p>
             <div class="payment-card">
               <div class="card-top">
-                <span class="card-type">GOLD VISA</span>
+                <span class="card-type">VISA NETWORK</span>
                 <span class="chip" aria-hidden="true"></span>
               </div>
-              <div class="cardholder"><span>Account type</span><strong>Business account</strong></div>
+              <div class="cardholder"><span>Card issuer</span><strong>Use the issuer printed on your card</strong></div>
               <div class="card-bottom">
-                <span class="card-number">•••• &nbsp;•••• &nbsp;•••• &nbsp;4821</span>
-                <span class="status"><span class="status-dot"></span>Active</span>
+                <span class="card-number">Official account required</span>
+                <span class="status"><span class="status-dot"></span>Verify with issuer</span>
               </div>
             </div>
           </section>
@@ -382,22 +313,12 @@
           </aside>
 
           <section class="card activity" id="activity" aria-labelledby="activity-title">
-            <div class="card-header"><h3 id="activity-title">Recent activity</h3><button class="text-link" type="button">View all</button></div>
+            <div class="card-header"><h3 id="activity-title">Recent activity</h3><a class="text-link" href="https://usa.visa.com/support/consumer/troubleshoot.html" target="_blank" rel="noopener noreferrer">Visa support</a></div>
             <div class="activity-list">
               <div class="activity-row">
-                <div class="merchant-icon">S</div>
-                <div><div class="activity-name">Smith &amp; Sons</div><div class="activity-meta">Groceries · Today, 09:42</div></div>
-                <div class="amount">−£42.18</div>
-              </div>
-              <div class="activity-row">
-                <div class="merchant-icon">T</div>
-                <div><div class="activity-name">Transport for London</div><div class="activity-meta">Travel · Yesterday, 18:12</div></div>
-                <div class="amount">−£6.70</div>
-              </div>
-              <div class="activity-row">
                 <div class="merchant-icon">A</div>
-                <div><div class="activity-name">Account transfer</div><div class="activity-meta">Incoming · 12 Dec, 14:06</div></div>
-                <div class="amount credit">+£850.00</div>
+                <div><div class="activity-name">Live transaction history unavailable</div><div class="activity-meta">No provider account or API connection is configured</div></div>
+                <div class="amount">—</div>
               </div>
             </div>
           </section>
@@ -408,56 +329,11 @@
     </main>
   </div>
   <a class="chat-launcher"
-     href="https://wa.me/2348168357375?text=Hello%2C%20I%20need%20help%20with%20my%20GBP%20card."
+     href="https://usa.visa.com/support/consumer/support-help.html"
      target="_blank"
      rel="noopener noreferrer"
-     aria-label="Chat with us on WhatsApp">
+     aria-label="Open Visa consumer support">
     <span aria-hidden="true">◉</span>
   </a>
-  <script>
-    const cardDetails = {
-      "gold-visa": { title: "Gold Visa", type: "GOLD VISA", number: "4821", status: "Active" },
-      "premium-visa": { title: "Premium Visa", type: "PREMIUM VISA", number: "6240", status: "Available" },
-      "world-visa": { title: "World Visa", type: "WORLD VISA", number: "9018", status: "Active" }
-    };
-
-    const activateButton = document.querySelector("#activate-card");
-    const activationResult = document.querySelector("#activation-result");
-
-    document.querySelectorAll('input[name="card-choice"]:not(:disabled)').forEach((input) => {
-      input.addEventListener("change", () => {
-        document.querySelectorAll(".card-option").forEach((option) => {
-          option.classList.toggle("selected", option.contains(input));
-        });
-
-        const details = cardDetails[input.value];
-        if (!details) return;
-        document.querySelector("#card-title").textContent = `${details.title} card`;
-        document.querySelector(".card-type").textContent = details.type;
-        document.querySelector(".card-number").textContent = `••••  ••••  ••••  ${details.number}`;
-        document.querySelector(".status").innerHTML = `<span class="status-dot"></span>${details.status}`;
-        activateButton.disabled = details.status !== "Available";
-        activateButton.textContent = details.status === "Active" ? "Already active" : "Activate demo card";
-        activationResult.hidden = true;
-      });
-    });
-
-    activateButton.addEventListener("click", () => {
-      const selectedInput = document.querySelector('input[name="card-choice"]:checked');
-      const details = selectedInput && cardDetails[selectedInput.value];
-      if (!details || details.status !== "Available") return;
-
-      details.status = "Active";
-      const selectedOption = selectedInput.closest(".card-option");
-      const availability = selectedOption.querySelector(".availability");
-      availability.textContent = "Active";
-      selectedInput.setAttribute("aria-label", `${details.title} card active in demo`);
-      document.querySelector(".status").innerHTML = '<span class="status-dot"></span>Active';
-      activateButton.disabled = true;
-      activateButton.textContent = "Demo activated";
-      activationResult.textContent = `Demo activation successful: ${details.title} ending in ${details.number} is marked active. No real card was activated.`;
-      activationResult.hidden = false;
-    });
-  </script>
 </body>
 </html>
