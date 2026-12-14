@@ -99,10 +99,12 @@
     .card-option.unavailable .card-option-note { color: #8290a0; }
 
     .payment-card {
-      position: relative; min-height: 240px; margin: 0 20px 20px;
+      position: relative; width: calc(100% - 40px); max-width: 480px; aspect-ratio: 1.586 / 1;
+      min-height: 0; margin: 0 auto 20px;
       overflow: hidden; border-radius: 18px; color: white;
       background: linear-gradient(135deg, #3157d5 0%, #5a73df 58%, #839af1 100%);
       padding: 28px;
+      box-shadow: 0 18px 38px rgba(49,87,213,.18);
     }
     .payment-card::after { content:""; position:absolute; width:270px; height:270px; border:55px solid rgba(255,255,255,.07); border-radius:50%; right:-150px; bottom:-170px; }
     .card-top { display:flex; justify-content:space-between; align-items:center; }
@@ -185,7 +187,7 @@
       .date-pill { display:none; }
       .card-options { gap:8px; padding:4px 14px 14px; }
       .card-option { min-height:120px; padding:12px; }
-      .payment-card { min-height:230px; }
+      .payment-card { width: calc(100% - 28px); padding: 22px; }
       .chat-launcher { right:18px; bottom:82px; }
       .chat-launcher::after { display:none; }
       footer { margin:20px 18px 0; }
