@@ -1,1 +1,0 @@
-# gbp-card-activation
