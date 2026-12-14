@@ -67,9 +67,6 @@
     }
     .topbar h1 { margin: 0; font-size: 19px; letter-spacing: -.3px; }
     .top-actions { display: flex; align-items: center; gap: 10px; }
-    .activation-button { height: 40px; display: inline-flex; align-items: center; padding: 0 16px; border: 0; border-radius: 9px; background: var(--blue); color: white; text-decoration: none; font: inherit; font-size: 13px; font-weight: 750; box-shadow: 0 4px 10px rgba(39,85,165,.16); transition: background .15s, transform .15s; cursor: pointer; }
-    .activation-button:hover { background: #1c437f; transform: translateY(-1px); }
-    .activation-button:disabled { background: #e7edf3; color: #647789; box-shadow: none; cursor: not-allowed; transform: none; }
     .icon-button { width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 10px; background: white; cursor: pointer; color: var(--ink); }
     .content { width: min(1340px, 100%); margin: auto; padding: 30px 42px 50px; }
     .welcome { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 20px; }
@@ -82,9 +79,6 @@
     .card-header { display: flex; align-items: center; justify-content: space-between; padding: 17px 19px 12px; }
     .card-header h3 { margin: 0; font-size: 15px; }
     .text-link { border: 0; background: none; color: var(--blue); font-weight: 750; font-size: 12px; cursor: pointer; }
-    .activation-hint { margin: 0 19px 14px; color: var(--muted); font-size: 12px; }
-    .activation-result { margin: 0 19px 16px; padding: 11px 13px; border: 1px solid #b7e2d2; border-radius: 9px; background: #effaf5; color: #145a43; font-size: 12px; }
-    .activation-result[hidden] { display: none; }
 
     .card-picker { margin-bottom: 18px; }
     .card-options { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; padding: 4px 19px 18px; }
@@ -210,7 +204,6 @@
       .nav a { width:auto; min-height:50px; }
       .topbar { height:66px; padding:0 18px; }
       .topbar h1 { font-size:17px; }
-      .activation-button { height:38px; padding:0 10px; font-size:12px; }
       .icon-button { display:none; }
       .content { padding:22px 18px 90px; }
       .welcome { align-items:flex-start; }
@@ -226,7 +219,6 @@
     @media (max-width:480px) {
       .topbar { padding:0 14px; }
       .topbar h1 { font-size:15px; }
-      .activation-button { padding:0 8px; font-size:11px; }
       .top-actions { gap:6px; }
       .card-options { grid-template-columns:repeat(2, minmax(0, 1fr)); }
     }
@@ -244,9 +236,8 @@
       </div>
       <nav class="nav" aria-label="Main navigation">
         <a class="active" href="#"><span class="nav-icon">⌂</span><span>Overview</span></a>
-        <a href="#card-information"><span class="nav-icon">▣</span><span>My cards</span></a>
+        <a href="#security"><span class="nav-icon">▣</span><span>Security</span></a>
         <a href="#activity"><span class="nav-icon">↗</span><span>Activity</span></a>
-        <a href="#security"><span class="nav-icon">◉</span><span>Security</span></a>
       </nav>
       <div class="profile">
         <div class="avatar">D</div>
@@ -258,7 +249,6 @@
       <header class="topbar">
         <h1>Welcome Donald</h1>
         <div class="top-actions">
-          <a class="activation-button" href="#card-information">Card activation</a>
           <button class="icon-button" type="button" aria-label="Notifications">♢</button>
           <button class="icon-button" type="button" aria-label="Messages">◯</button>
         </div>
@@ -274,31 +264,11 @@
         </div>
 
         <div class="dashboard-grid">
-          <section class="card" id="card-information" aria-labelledby="card-title">
-            <div class="card-header">
-              <h3 id="card-title">Visa card</h3>
-              <a class="activation-button" href="https://usa.visa.com/support/consumer/card-verification.html" target="_blank" rel="noopener noreferrer">Check official status</a>
-            </div>
-            <p class="activation-hint">This page does not activate cards or access provider records. Visa is the card network; your issuing bank controls card activation and transaction history.</p>
-            <div class="payment-card">
-              <div class="card-top">
-                <span class="card-type">VISA NETWORK</span>
-                <span class="chip" aria-hidden="true"></span>
-              </div>
-              <div class="cardholder"><span>Card issuer</span><strong>Use the issuer printed on your card</strong></div>
-              <div class="card-bottom">
-                <span class="card-number">Official account required</span>
-                <span class="status"><span class="status-dot"></span>Verify with issuer</span>
-              </div>
-            </div>
-          </section>
-
           <aside class="side-stack">
             <section class="card" aria-labelledby="actions-title">
               <div class="card-header"><h3 id="actions-title">Quick actions</h3></div>
               <div class="quick-actions">
                 <a class="action" href="#activity"><span class="action-icon">↗</span><span>Transfer</span></a>
-                <a class="action" href="#card-information"><span class="action-icon">▣</span><span>View card</span></a>
                 <a class="action" href="#security"><span class="action-icon">◎</span><span>Freeze</span></a>
               </div>
             </section>
