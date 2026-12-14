@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Card information and account safety dashboard">
-  <title>Client Card Dashboard</title>
+  <meta name="description" content="Global Business Pay account dashboard">
+  <title>Global Business Pay | Dashboard</title>
   <style>
     :root {
-      --navy: #071d33;
-      --ink: #102a43;
-      --muted: #718096;
-      --blue: #3157d5;
-      --blue-2: #6d87ef;
-      --green: #13a36f;
-      --pale: #f4f7fb;
-      --line: #e7edf5;
+      --navy: #102b46;
+      --ink: #172f46;
+      --muted: #6d7f91;
+      --blue: #2755a5;
+      --blue-2: #6484c4;
+      --green: #138568;
+      --pale: #f3f6f9;
+      --line: #e2e9ef;
       --white: #fff;
     }
     * { box-sizing: border-box; }
@@ -23,88 +23,115 @@
       min-height: 100vh;
       font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       color: var(--ink);
-      background: #eef3f8;
+      background: #f3f6f9;
       line-height: 1.5;
     }
     button, a { font: inherit; }
     a { color: inherit; }
-    .shell { min-height: 100vh; display: grid; grid-template-columns: 232px 1fr; }
+    .shell { min-height: 100vh; display: grid; grid-template-columns: 240px minmax(0, 1fr); }
     .sidebar {
       position: sticky; top: 0; height: 100vh;
       display: flex; flex-direction: column;
-      padding: 28px 20px 22px;
-      background: var(--navy); color: #dbe8f5;
+      padding: 26px 18px 22px;
+      background: linear-gradient(180deg, #102b46, #0c2238); color: #dbe8f5;
     }
-    .brand { display: flex; align-items: center; gap: 11px; padding: 0 8px 25px; font-weight: 800; color: white; }
+    .brand { display: flex; align-items: center; gap: 11px; padding: 0 7px 28px; font-weight: 800; color: white; }
     .brand-mark {
-      width: 38px; height: 38px; display: grid; place-items: center;
-      border-radius: 12px; background: linear-gradient(145deg, #718cff, #3157d5);
-      box-shadow: 0 8px 20px rgba(49,87,213,.25);
+      width: 42px; height: 42px; display: grid; place-items: center; flex: none;
+      border-radius: 13px; background: linear-gradient(145deg, #d6f1e7, #a4d8c6);
+      color: #145a4b; font-size: 11px; letter-spacing: -.3px;
+      box-shadow: 0 8px 20px rgba(0,0,0,.14);
     }
+    .brand-name { font-size: 14px; line-height: 1.2; letter-spacing: -.2px; }
+    .brand-name span { color: #a9c5d5; font-weight: 600; }
     .nav { display: grid; gap: 6px; }
     .nav a {
       display: flex; align-items: center; gap: 12px;
       min-height: 46px; padding: 0 13px;
-      border-radius: 10px; text-decoration: none;
+      border-radius: 10px; text-decoration: none; transition: background .15s, color .15s;
       color: #aebed0; font-size: 14px; font-weight: 650;
     }
-    .nav a.active { background: rgba(255,255,255,.09); color: white; }
+    .nav a.active { background: rgba(203,235,222,.13); color: white; box-shadow: inset 3px 0 #72c5a5; }
     .nav a:hover { background: rgba(255,255,255,.06); color: white; }
-    .nav-icon { width: 20px; text-align: center; font-size: 17px; }
-    .profile { margin-top: auto; display: flex; align-items: center; gap: 10px; padding: 14px 8px 0; border-top: 1px solid rgba(255,255,255,.08); }
-    .avatar { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: #d9e3ff; color: #3157d5; font-weight: 800; }
+    .nav-icon { width: 20px; text-align: center; font-size: 17px; color: #b7c9d8; }
+    .profile { margin-top: auto; display: flex; align-items: center; gap: 10px; padding: 16px 7px 0; border-top: 1px solid rgba(255,255,255,.12); }
+    .avatar { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: #d9eee6; color: #145a4b; font-weight: 800; }
     .profile strong { display: block; color: white; font-size: 13px; }
     .profile span { color: #93a8be; font-size: 12px; }
 
     .main { min-width: 0; }
     .topbar {
-      height: 78px; display: flex; align-items: center; justify-content: space-between;
-      padding: 0 38px; background: rgba(255,255,255,.92); border-bottom: 1px solid var(--line);
+      height: 76px; display: flex; align-items: center; justify-content: space-between;
+      padding: 0 42px; background: rgba(255,255,255,.96); border-bottom: 1px solid var(--line);
       position: sticky; top: 0; z-index: 10; backdrop-filter: blur(12px);
     }
-    .topbar h1 { margin: 0; font-size: 20px; letter-spacing: -.2px; }
+    .topbar h1 { margin: 0; font-size: 19px; letter-spacing: -.3px; }
     .top-actions { display: flex; align-items: center; gap: 10px; }
-    .activation-button { height: 40px; display: inline-flex; align-items: center; padding: 0 15px; border-radius: 10px; background: var(--blue); color: white; text-decoration: none; font-size: 13px; font-weight: 800; }
-    .activation-button:hover { background: #2548bd; }
-    .icon-button { width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 10px; background: white; cursor: pointer; }
-    .content { width: min(1180px, 100%); margin: auto; padding: 30px 38px 50px; }
-    .welcome { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 22px; }
-    .welcome h2 { margin: 0 0 3px; font-size: 28px; letter-spacing: -.7px; }
+    .activation-button { height: 40px; display: inline-flex; align-items: center; padding: 0 16px; border: 0; border-radius: 9px; background: var(--blue); color: white; text-decoration: none; font: inherit; font-size: 13px; font-weight: 750; box-shadow: 0 4px 10px rgba(39,85,165,.16); transition: background .15s, transform .15s; cursor: pointer; }
+    .activation-button:hover { background: #1c437f; transform: translateY(-1px); }
+    .activation-button:disabled { background: #e7edf3; color: #647789; box-shadow: none; cursor: not-allowed; transform: none; }
+    .icon-button { width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 10px; background: white; cursor: pointer; color: var(--ink); }
+    .content { width: min(1340px, 100%); margin: auto; padding: 30px 42px 50px; }
+    .welcome { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 20px; }
+    .welcome h2 { margin: 0 0 3px; font-size: 27px; letter-spacing: -.7px; }
     .welcome p { margin: 0; color: var(--muted); }
-    .date-pill { padding: 8px 12px; border: 1px solid var(--line); border-radius: 9px; background: white; color: var(--muted); font-size: 13px; }
+    .date-pill { padding: 8px 12px; border: 1px solid var(--line); border-radius: 9px; background: white; color: var(--muted); font-size: 12px; box-shadow: 0 2px 6px rgba(22,47,70,.025); }
 
-    .dashboard-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(280px, .75fr); gap: 20px; }
-    .card { background: white; border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 8px 24px rgba(30,55,90,.035); }
-    .card-header { display: flex; align-items: center; justify-content: space-between; padding: 18px 20px 12px; }
+    .dashboard-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(300px, .8fr); gap: 18px; }
+    .card { background: white; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 5px 18px rgba(30,55,90,.045); }
+    .card-header { display: flex; align-items: center; justify-content: space-between; padding: 17px 19px 12px; }
     .card-header h3 { margin: 0; font-size: 15px; }
     .text-link { border: 0; background: none; color: var(--blue); font-weight: 750; font-size: 12px; cursor: pointer; }
+    .activation-hint { margin: 0 19px 14px; color: var(--muted); font-size: 12px; }
+    .activation-result { margin: 0 19px 16px; padding: 11px 13px; border: 1px solid #b7e2d2; border-radius: 9px; background: #effaf5; color: #145a43; font-size: 12px; }
+    .activation-result[hidden] { display: none; }
 
-    .card-picker { margin-bottom: 20px; }
-    .card-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding: 4px 20px 20px; }
+    .card-picker { margin-bottom: 18px; }
+    .card-options { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; padding: 4px 19px 18px; }
     .card-option {
-      display: flex; flex-direction: column; gap: 8px; min-height: 124px;
-      padding: 15px; border: 1px solid var(--line); border-radius: 12px;
-      background: #fbfcfe; cursor: pointer; transition: border-color .15s, background .15s, box-shadow .15s;
+      display: flex; flex-direction: column; gap: 9px; min-width: 0;
+      padding: 10px; border: 1px solid var(--line); border-radius: 12px;
+      background: white; cursor: pointer; transition: border-color .15s, box-shadow .15s, transform .15s;
     }
-    .card-option:hover, .card-option:focus-within { border-color: #9aabed; }
-    .card-option.selected { border-color: var(--blue); background: #f4f6ff; box-shadow: 0 0 0 2px rgba(49,87,213,.1); }
-    .card-option.unavailable { background: #f8fafc; color: #68788a; cursor: not-allowed; }
-    .card-option input { width: 16px; height: 16px; margin: 0; accent-color: var(--blue); }
-    .card-option-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .card-option strong { font-size: 13px; line-height: 1.35; }
+    .card-option:hover, .card-option:focus-within { border-color: #9db8d5; transform: translateY(-2px); }
+    .card-option.selected { border-color: var(--blue); box-shadow: 0 0 0 2px rgba(39,85,165,.12), 0 5px 14px rgba(39,85,165,.08); }
+    .card-option.unavailable { cursor: not-allowed; }
+    .mini-card {
+      position: relative; display: flex; flex-direction: column; justify-content: space-between;
+      width: 100%; aspect-ratio: 1.586 / 1; min-height: 76px; overflow: hidden;
+      padding: 10px; border-radius: 9px; color: white; isolation: isolate;
+      box-shadow: 0 5px 12px rgba(16,43,70,.15);
+    }
+    .mini-card::after { content: ""; position: absolute; z-index: -1; width: 105px; height: 105px; right: -56px; bottom: -73px; border: 22px solid rgba(255,255,255,.12); border-radius: 50%; }
+    .mini-card--basic { background: linear-gradient(130deg, #718093, #4a5b70); }
+    .mini-card--gold { background: linear-gradient(130deg, #a98238, #5f4b24); }
+    .mini-card--premium { background: linear-gradient(130deg, #315c91, #203b63); }
+    .mini-card--world { background: linear-gradient(130deg, #194c52, #102d3a); }
+    .mini-card--elite { background: linear-gradient(130deg, #565078, #292943); }
+    .mini-card--business { background: linear-gradient(130deg, #526c64, #233e3c); }
+    .card-option.unavailable .mini-card { filter: grayscale(.85); opacity: .7; }
+    .mini-card-top, .mini-card-bottom { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .mini-card-brand { font-size: 9px; font-weight: 800; letter-spacing: .3px; }
+    .mini-chip { width: 20px; height: 15px; border: 1px solid rgba(255,255,255,.4); border-radius: 4px; background: linear-gradient(135deg,#f6d98d,#cda84c); }
+    .mini-card-type { font-size: 9px; font-weight: 800; letter-spacing: .55px; }
+    .mini-card-number { font-size: 8px; letter-spacing: 1px; opacity: .9; white-space: nowrap; }
+    .card-option-details { display: grid; gap: 4px; min-width: 0; }
+    .card-option-heading, .card-option-bottom { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .card-option strong { overflow: hidden; font-size: 12px; line-height: 1.35; text-overflow: ellipsis; white-space: nowrap; }
+    .card-option input { width: 15px; height: 15px; flex: none; margin: 0; accent-color: var(--blue); }
     .availability { align-self: flex-start; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 800; }
     .availability.available { color: #087849; background: #e8f8f1; }
     .availability.unavailable { color: #69798a; background: #edf1f5; }
-    .card-option-note { color: var(--muted); font-size: 12px; }
-    .card-option.unavailable .card-option-note { color: #8290a0; }
+    .card-option-bottom .availability { padding: 2px 6px; font-size: 9px; }
+    .card-price { color: var(--muted); font-size: 11px; font-weight: 700; white-space: nowrap; }
 
     .payment-card {
-      position: relative; width: calc(100% - 40px); max-width: 480px; aspect-ratio: 1.586 / 1;
+      position: relative; width: calc(100% - 38px); max-width: 500px; aspect-ratio: 1.586 / 1;
       min-height: 0; margin: 0 auto 20px;
-      overflow: hidden; border-radius: 18px; color: white;
-      background: linear-gradient(135deg, #3157d5 0%, #5a73df 58%, #839af1 100%);
-      padding: 28px;
-      box-shadow: 0 18px 38px rgba(49,87,213,.18);
+      overflow: hidden; border-radius: 17px; color: white;
+      background: linear-gradient(125deg, #123b5a 0%, #1a5b68 62%, #26836d 100%);
+      padding: 26px;
+      box-shadow: 0 15px 32px rgba(16,68,79,.2);
     }
     .payment-card::after { content:""; position:absolute; width:270px; height:270px; border:55px solid rgba(255,255,255,.07); border-radius:50%; right:-150px; bottom:-170px; }
     .card-top { display:flex; justify-content:space-between; align-items:center; }
@@ -118,7 +145,7 @@
     .status { display:inline-flex; align-items:center; gap:7px; border-radius:999px; padding:7px 10px; background:rgba(255,255,255,.14); font-size:12px; }
     .status-dot { width:7px; height:7px; border-radius:50%; background:#66e8b3; }
 
-    .side-stack { display:grid; gap:20px; }
+    .side-stack { display:grid; gap:18px; }
     .quick-actions { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; padding:4px 20px 20px; }
     .action { border:1px solid var(--line); border-radius:12px; background:#fbfcfe; min-height:92px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; text-align:center; color:var(--ink); text-decoration:none; font-size:12px; font-weight:750; }
     .action:hover { border-color:#cbd6e8; background:#f7f9fd; }
@@ -158,13 +185,17 @@
     }
 
     footer { margin:24px 38px 0; padding-top:18px; border-top:1px solid var(--line); color:#8796a7; font-size:11px; }
-    @media (max-width:980px) {
-      .shell { grid-template-columns:76px 1fr; }
+    :focus-visible { outline: 3px solid #78a5d5; outline-offset: 3px; }
+    @media (max-width:1100px) {
+      .shell { grid-template-columns: 76px minmax(0, 1fr); }
       .sidebar { padding:24px 12px; align-items:center; }
       .brand { padding:0 0 25px; }
       .brand-name, .nav a span:last-child, .profile div { display:none; }
       .nav a { width:52px; justify-content:center; padding:0; }
       .profile { padding:14px 0 0; }
+      .card-options { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width:980px) {
       .dashboard-grid { grid-template-columns:1fr; }
       .activity { grid-column:auto; }
     }
@@ -192,6 +223,13 @@
       .chat-launcher::after { display:none; }
       footer { margin:20px 18px 0; }
     }
+    @media (max-width:480px) {
+      .topbar { padding:0 14px; }
+      .topbar h1 { font-size:15px; }
+      .activation-button { padding:0 8px; font-size:11px; }
+      .top-actions { gap:6px; }
+      .card-options { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+    }
     @media (max-width:380px) {
       .card-options { grid-template-columns:1fr; }
     }
@@ -201,8 +239,8 @@
   <div class="shell">
     <aside class="sidebar">
       <div class="brand">
-        <span class="brand-mark" aria-hidden="true">▦</span>
-        <span class="brand-name">Global Business Pay</span>
+        <span class="brand-mark" aria-hidden="true">GBP</span>
+        <span class="brand-name">Global Business<br><span>Pay</span></span>
       </div>
       <nav class="nav" aria-label="Main navigation">
         <a class="active" href="#"><span class="nav-icon">⌂</span><span>Overview</span></a>
@@ -211,8 +249,8 @@
         <a href="#security"><span class="nav-icon">◉</span><span>Security</span></a>
       </nav>
       <div class="profile">
-        <div class="avatar">GB</div>
-        <div><strong>Global Business Pay</strong><span>Business account</span></div>
+        <div class="avatar">D</div>
+        <div><strong>Donald</strong><span>Business account</span></div>
       </div>
     </aside>
 
@@ -220,7 +258,7 @@
       <header class="topbar">
         <h1>Welcome Donald</h1>
         <div class="top-actions">
-          <a class="activation-button" href="https://f22401.github.io/gbp-card-activation/" target="_blank" rel="noopener noreferrer">Card activation</a>
+          <a class="activation-button" href="#card-information">Card activation</a>
           <button class="icon-button" type="button" aria-label="Notifications">♢</button>
           <button class="icon-button" type="button" aria-label="Messages">◯</button>
         </div>
@@ -241,34 +279,64 @@
           </div>
           <div class="card-options" role="radiogroup" aria-labelledby="card-picker-title">
             <label class="card-option unavailable">
-              <div class="card-option-top"><strong>Basic Premium</strong><span class="availability unavailable">Unavailable</span></div>
-              <span class="card-option-note">$45 · This card is not currently offered.</span>
-              <input type="radio" name="card-choice" value="basic-premium" disabled aria-label="Basic Premium card unavailable">
+              <span class="mini-card mini-card--basic">
+                <span class="mini-card-top"><span class="mini-card-brand">GBP</span><span class="mini-chip" aria-hidden="true"></span></span>
+                <span class="mini-card-bottom"><span class="mini-card-type">BASIC PREMIUM</span><span class="mini-card-number">•••• 1045</span></span>
+              </span>
+              <span class="card-option-details">
+                <span class="card-option-heading"><strong>Basic Premium</strong><input type="radio" name="card-choice" value="basic-premium" disabled aria-label="Basic Premium card unavailable"></span>
+                <span class="card-option-bottom"><span class="availability unavailable">Unavailable</span><span class="card-price">$45</span></span>
+              </span>
             </label>
             <label class="card-option selected">
-              <div class="card-option-top"><strong>Gold Visa</strong><span class="availability available">Active</span></div>
-              <span class="card-option-note">$110 · Active on your account.</span>
-              <input type="radio" name="card-choice" value="gold-visa" checked aria-label="Gold Visa card active">
+              <span class="mini-card mini-card--gold">
+                <span class="mini-card-top"><span class="mini-card-brand">GBP</span><span class="mini-chip" aria-hidden="true"></span></span>
+                <span class="mini-card-bottom"><span class="mini-card-type">GOLD VISA</span><span class="mini-card-number">•••• 4821</span></span>
+              </span>
+              <span class="card-option-details">
+                <span class="card-option-heading"><strong>Gold Visa</strong><input type="radio" name="card-choice" value="gold-visa" checked aria-label="Gold Visa card active"></span>
+                <span class="card-option-bottom"><span class="availability available">Active</span><span class="card-price">$110</span></span>
+              </span>
             </label>
             <label class="card-option">
-              <div class="card-option-top"><strong>Premium Visa</strong><span class="availability available">Available</span></div>
-              <span class="card-option-note">$145 · Ready to activate.</span>
-              <input type="radio" name="card-choice" value="premium-visa" aria-label="Premium Visa card available">
+              <span class="mini-card mini-card--premium">
+                <span class="mini-card-top"><span class="mini-card-brand">GBP</span><span class="mini-chip" aria-hidden="true"></span></span>
+                <span class="mini-card-bottom"><span class="mini-card-type">PREMIUM VISA</span><span class="mini-card-number">•••• 6240</span></span>
+              </span>
+              <span class="card-option-details">
+                <span class="card-option-heading"><strong>Premium Visa</strong><input type="radio" name="card-choice" value="premium-visa" aria-label="Premium Visa card available"></span>
+                <span class="card-option-bottom"><span class="availability available">Available</span><span class="card-price">$145</span></span>
+              </span>
             </label>
             <label class="card-option">
-              <div class="card-option-top"><strong>World Visa</strong><span class="availability available">Active</span></div>
-              <span class="card-option-note">$183 · Active on your account.</span>
-              <input type="radio" name="card-choice" value="world-visa" aria-label="World Visa card active">
+              <span class="mini-card mini-card--world">
+                <span class="mini-card-top"><span class="mini-card-brand">GBP</span><span class="mini-chip" aria-hidden="true"></span></span>
+                <span class="mini-card-bottom"><span class="mini-card-type">WORLD VISA</span><span class="mini-card-number">•••• 9018</span></span>
+              </span>
+              <span class="card-option-details">
+                <span class="card-option-heading"><strong>World Visa</strong><input type="radio" name="card-choice" value="world-visa" aria-label="World Visa card active"></span>
+                <span class="card-option-bottom"><span class="availability available">Active</span><span class="card-price">$183</span></span>
+              </span>
             </label>
             <label class="card-option unavailable">
-              <div class="card-option-top"><strong>World Elite Visa</strong><span class="availability unavailable">Unavailable</span></div>
-              <span class="card-option-note">$200 · This card is not currently offered.</span>
-              <input type="radio" name="card-choice" value="world-elite-visa" disabled aria-label="World Elite Visa card unavailable">
+              <span class="mini-card mini-card--elite">
+                <span class="mini-card-top"><span class="mini-card-brand">GBP</span><span class="mini-chip" aria-hidden="true"></span></span>
+                <span class="mini-card-bottom"><span class="mini-card-type">WORLD ELITE</span><span class="mini-card-number">•••• 0000</span></span>
+              </span>
+              <span class="card-option-details">
+                <span class="card-option-heading"><strong>World Elite Visa</strong><input type="radio" name="card-choice" value="world-elite-visa" disabled aria-label="World Elite Visa card unavailable"></span>
+                <span class="card-option-bottom"><span class="availability unavailable">Unavailable</span><span class="card-price">$200</span></span>
+              </span>
             </label>
             <label class="card-option unavailable">
-              <div class="card-option-top"><strong>Business Visa</strong><span class="availability unavailable">Unavailable</span></div>
-              <span class="card-option-note">$179 · This card is not currently offered.</span>
-              <input type="radio" name="card-choice" value="business-visa" disabled aria-label="Business Visa card unavailable">
+              <span class="mini-card mini-card--business">
+                <span class="mini-card-top"><span class="mini-card-brand">GBP</span><span class="mini-chip" aria-hidden="true"></span></span>
+                <span class="mini-card-bottom"><span class="mini-card-type">BUSINESS VISA</span><span class="mini-card-number">•••• 0000</span></span>
+              </span>
+              <span class="card-option-details">
+                <span class="card-option-heading"><strong>Business Visa</strong><input type="radio" name="card-choice" value="business-visa" disabled aria-label="Business Visa card unavailable"></span>
+                <span class="card-option-bottom"><span class="availability unavailable">Unavailable</span><span class="card-price">$179</span></span>
+              </span>
             </label>
           </div>
         </section>
@@ -277,8 +345,10 @@
           <section class="card" id="card-information" aria-labelledby="card-title">
             <div class="card-header">
               <h3 id="card-title">Gold Visa card</h3>
-              <button class="text-link" type="button">View details</button>
+              <button class="activation-button" id="activate-card" type="button" disabled>Already active</button>
             </div>
+            <p class="activation-hint">Select an available card above to try the activation demo.</p>
+            <p class="activation-result" id="activation-result" role="status" aria-live="polite" hidden></p>
             <div class="payment-card">
               <div class="card-top">
                 <span class="card-type">GOLD VISA</span>
@@ -333,7 +403,7 @@
           </section>
         </div>
 
-        <footer>Card Information Guide · Account overview</footer>
+        <footer>Global Business Pay · United Kingdom Office · Account overview</footer>
       </div>
     </main>
   </div>
@@ -351,6 +421,9 @@
       "world-visa": { title: "World Visa", type: "WORLD VISA", number: "9018", status: "Active" }
     };
 
+    const activateButton = document.querySelector("#activate-card");
+    const activationResult = document.querySelector("#activation-result");
+
     document.querySelectorAll('input[name="card-choice"]:not(:disabled)').forEach((input) => {
       input.addEventListener("change", () => {
         document.querySelectorAll(".card-option").forEach((option) => {
@@ -362,9 +435,28 @@
         document.querySelector("#card-title").textContent = `${details.title} card`;
         document.querySelector(".card-type").textContent = details.type;
         document.querySelector(".card-number").textContent = `••••  ••••  ••••  ${details.number}`;
-        document.querySelector(".status").innerHTML =
-          `<span class="status-dot"></span>${details.status}`;
+        document.querySelector(".status").innerHTML = `<span class="status-dot"></span>${details.status}`;
+        activateButton.disabled = details.status !== "Available";
+        activateButton.textContent = details.status === "Active" ? "Already active" : "Activate demo card";
+        activationResult.hidden = true;
       });
+    });
+
+    activateButton.addEventListener("click", () => {
+      const selectedInput = document.querySelector('input[name="card-choice"]:checked');
+      const details = selectedInput && cardDetails[selectedInput.value];
+      if (!details || details.status !== "Available") return;
+
+      details.status = "Active";
+      const selectedOption = selectedInput.closest(".card-option");
+      const availability = selectedOption.querySelector(".availability");
+      availability.textContent = "Active";
+      selectedInput.setAttribute("aria-label", `${details.title} card active in demo`);
+      document.querySelector(".status").innerHTML = '<span class="status-dot"></span>Active';
+      activateButton.disabled = true;
+      activateButton.textContent = "Demo activated";
+      activationResult.textContent = `Demo activation successful: ${details.title} ending in ${details.number} is marked active. No real card was activated.`;
+      activationResult.hidden = false;
     });
   </script>
 </body>
