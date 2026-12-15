@@ -92,6 +92,11 @@
     .guidance-step strong { display: block; font-size: 13px; }
     .guidance-step p { margin: 2px 0 0; color: var(--muted); font-size: 12px; }
     .info-mark { flex: none; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; background: #edf1ff; color: var(--blue); font-size: 12px; font-weight: 800; }
+    .price-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 4px 19px 12px; list-style: none; }
+    .price-option { display: flex; flex-direction: column; gap: 9px; min-width: 0; padding: 10px; border: 1px solid var(--line); border-radius: 12px; background: white; }
+    .price-option strong { font-size: 12px; line-height: 1.35; }
+    .price-value { color: var(--muted); font-size: 12px; font-weight: 800; }
+    .price-disclaimer { margin: 0 19px 16px; color: var(--muted); font-size: 11px; }
 
     .card-picker { margin-bottom: 18px; }
     .card-options { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; padding: 4px 19px 18px; }
@@ -201,6 +206,7 @@
       .nav a { width:52px; justify-content:center; padding:0; }
       .profile { padding:14px 0 0; }
       .card-options { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .price-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
     @media (max-width:980px) {
       .dashboard-grid { grid-template-columns:1fr; }
@@ -208,6 +214,7 @@
     }
     @media (max-width:760px) {
       .card-options { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+      .price-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width:640px) {
       .shell { display:block; }
@@ -237,6 +244,7 @@
     }
     @media (max-width:380px) {
       .card-options { grid-template-columns:1fr; }
+      .price-grid { grid-template-columns:1fr; }
     }
   </style>
 </head>
@@ -271,6 +279,40 @@
           </div>
           <div class="date-pill">Issuer-managed process</div>
         </div>
+
+        <section class="card card-picker" aria-labelledby="card-prices-title">
+          <div class="card-header">
+            <h3 id="card-prices-title">Card options &amp; prices</h3>
+            <a class="text-link" href="#activation-help">Activation info</a>
+          </div>
+          <ul class="price-grid">
+            <li class="price-option">
+              <span class="mini-card mini-card--basic" aria-hidden="true"><span class="mini-card-top"><span class="mini-card-brand">GBP</span><span class="mini-chip"></span></span><span class="mini-card-bottom"><span class="mini-card-type">BASIC PREMIUM</span></span></span>
+              <strong>Basic Premium</strong><span class="price-value">$45</span>
+            </li>
+            <li class="price-option">
+              <span class="mini-card mini-card--gold" aria-hidden="true"><span class="mini-card-top"><span class="mini-card-brand">GBP</span><span class="mini-chip"></span></span><span class="mini-card-bottom"><span class="mini-card-type">GOLD VISA</span></span></span>
+              <strong>Gold Visa</strong><span class="price-value">$110</span>
+            </li>
+            <li class="price-option">
+              <span class="mini-card mini-card--premium" aria-hidden="true"><span class="mini-card-top"><span class="mini-card-brand">GBP</span><span class="mini-chip"></span></span><span class="mini-card-bottom"><span class="mini-card-type">PREMIUM VISA</span></span></span>
+              <strong>Premium Visa</strong><span class="price-value">$145</span>
+            </li>
+            <li class="price-option">
+              <span class="mini-card mini-card--world" aria-hidden="true"><span class="mini-card-top"><span class="mini-card-brand">GBP</span><span class="mini-chip"></span></span><span class="mini-card-bottom"><span class="mini-card-type">WORLD VISA</span></span></span>
+              <strong>World Visa</strong><span class="price-value">$183</span>
+            </li>
+            <li class="price-option">
+              <span class="mini-card mini-card--elite" aria-hidden="true"><span class="mini-card-top"><span class="mini-card-brand">GBP</span><span class="mini-chip"></span></span><span class="mini-card-bottom"><span class="mini-card-type">WORLD ELITE</span></span></span>
+              <strong>World Elite Visa</strong><span class="price-value">$200</span>
+            </li>
+            <li class="price-option">
+              <span class="mini-card mini-card--business" aria-hidden="true"><span class="mini-card-top"><span class="mini-card-brand">GBP</span><span class="mini-chip"></span></span><span class="mini-card-bottom"><span class="mini-card-type">BUSINESS VISA</span></span></span>
+              <strong>Business Visa</strong><span class="price-value">$179</span>
+            </li>
+          </ul>
+          <p class="price-disclaimer">Prices are for reference and may change. Confirm price and availability with Global Business Pay. Card activation must be completed through your issuer.</p>
+        </section>
 
         <div class="dashboard-grid">
           <section class="card setup-panel" id="activation-help" aria-labelledby="setup-title">
