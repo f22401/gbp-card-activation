@@ -81,6 +81,28 @@
     .panel-header h3 { margin: 0; font-size: 14px; }
     .subtle { color: var(--muted); font-size: 11px; }
     .activation-panel { grid-column: 1 / -1; }
+    .card-options-panel { margin-top: 16px; }
+    .card-options-intro { margin: 0; padding: 0 19px 15px; color: var(--muted); font-size: 12px; }
+    .card-options-grid { min-width: 0; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; margin: 0; padding: 0 19px 18px; border: 0; }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    .card-option { min-width: 0; display: flex; align-items: flex-start; gap: 11px; padding: 15px; border: 1px solid var(--line); border-radius: 12px; background: #fff; cursor: pointer; transition: border-color .15s, box-shadow .15s, background .15s; }
+    .card-option:hover:not(:has(input:disabled)) { border-color: #9db8c6; }
+    .card-option:has(input:checked) { border-color: var(--green); background: #f5fbf8; box-shadow: 0 0 0 2px rgba(24,132,106,.1); }
+    .card-option input { width: 16px; height: 16px; flex: 0 0 auto; margin: 3px 0 0; accent-color: var(--green); }
+    .card-option input:focus-visible { outline: 3px solid #78a5d5; outline-offset: 3px; }
+    .card-option input:disabled { cursor: not-allowed; }
+    .card-option:has(input:disabled) { background: #f8fafb; color: #748493; cursor: not-allowed; }
+    .tier-details { min-width: 0; flex: 1; }
+    .tier-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .tier-heading strong { color: var(--navy); font-size: 13px; }
+    .tier-details small { display: block; margin-top: 3px; color: var(--muted); font-size: 10px; }
+    .tier-price { display: block; margin-top: 12px; color: var(--navy); font-size: 20px; font-weight: 850; letter-spacing: -.5px; }
+    .tier-price small { display: inline; margin-left: 3px; font-size: 9px; font-weight: 600; letter-spacing: 0; }
+    .tier-status { flex: 0 0 auto; padding: 4px 7px; border-radius: 999px; background: var(--green-soft); color: #176d58; font-size: 9px; font-weight: 850; white-space: nowrap; }
+    .tier-status.unavailable { background: #f0f2f4; color: #748493; }
+    .selection-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 19px 19px; }
+    .selection-note { color: var(--muted); font-size: 10px; }
+    .primary-button:disabled { background: #aab6c0; cursor: not-allowed; }
     .activation-state { display: flex; align-items: center; gap: 8px; padding: 0 19px 13px; }
     .steps { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 11px; padding: 0 19px 18px; }
     .step { min-height: 103px; padding: 13px; border: 1px solid var(--line); border-radius: 11px; background: #fbfcfd; }
@@ -136,13 +158,14 @@
       .topbar { padding-inline: 25px; }
       .summary-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
       .dashboard-grid { grid-template-columns: 1fr; }
+      .card-options-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
       .activation-panel { grid-column: auto; }
     }
     @media (max-width: 640px) {
       .shell { display: block; }
       .sidebar { position: fixed; z-index: 10; inset: auto 0 0; height: 64px; padding: 7px 12px; flex-direction: row; }
       .brand, .demo-note { display: none; }
-      .nav { width: 100%; grid-template-columns: repeat(4,1fr); }
+      .nav { width: 100%; grid-template-columns: repeat(5,1fr); }
       .nav a { width: auto; min-height: 50px; }
       .topbar { height: 64px; padding: 0 16px; }
       .topbar h1 { font-size: 14px; }
@@ -157,8 +180,10 @@
       .summary-grid { gap: 9px; }
       .summary-card { min-height: 104px; padding: 13px; }
       .steps { grid-template-columns: 1fr; }
+      .card-options-grid { grid-template-columns: 1fr; }
       .step { min-height: 0; }
       .panel-actions { flex-wrap: wrap; }
+      .selection-footer { flex-wrap: wrap; }
       footer { flex-direction: column; }
       .toast { right: 16px; bottom: 78px; }
     }
@@ -173,6 +198,7 @@
         <a class="active" href="#overview"><span class="nav-icon" aria-hidden="true">⌂</span><span>Overview</span></a>
         <a href="#activation"><span class="nav-icon" aria-hidden="true">✓</span><span>Activation</span></a>
         <a href="#cards"><span class="nav-icon" aria-hidden="true">▰</span><span>Cards</span></a>
+        <a href="#card-options"><span class="nav-icon" aria-hidden="true">◇</span><span>Options</span></a>
         <a href="#activity"><span class="nav-icon" aria-hidden="true">↻</span><span>Activity</span></a>
       </nav>
       <div class="demo-note"><strong>Public demo workspace</strong>Sample interface only. No personal account data or live financial services are connected.</div>
@@ -249,6 +275,39 @@
           </section>
         </div>
 
+        <section class="panel card-options-panel" id="card-options" aria-labelledby="card-options-title">
+          <div class="panel-header"><h3 id="card-options-title">Choose your Visa card</h3><span class="subtle">Card options</span></div>
+          <p class="card-options-intro">Compare the available card tiers and select one to review. Pricing and availability below are sample demo content only.</p>
+          <fieldset class="card-options-grid" aria-label="Visa card options">
+            <legend class="visually-hidden">Choose a Visa card</legend>
+            <label class="card-option">
+              <input type="radio" name="card-tier" value="Basic Premium Visa" data-price="45" disabled>
+              <span class="tier-details"><span class="tier-heading"><strong>Basic Premium Visa</strong><span class="tier-status unavailable">Unavailable</span></span><span class="tier-price">$45 <small>sample price</small></span><small>Currently unavailable in this demo</small></span>
+            </label>
+            <label class="card-option">
+              <input type="radio" name="card-tier" value="Gold Visa" data-price="110">
+              <span class="tier-details"><span class="tier-heading"><strong>Gold Visa</strong><span class="tier-status">Available</span></span><span class="tier-price">$110 <small>sample price</small></span><small>Available to select in this demo</small></span>
+            </label>
+            <label class="card-option">
+              <input type="radio" name="card-tier" value="World Visa" data-price="183">
+              <span class="tier-details"><span class="tier-heading"><strong>World Visa</strong><span class="tier-status">Available</span></span><span class="tier-price">$183 <small>sample price</small></span><small>Available to select in this demo</small></span>
+            </label>
+            <label class="card-option">
+              <input type="radio" name="card-tier" value="Premium Visa" data-price="145" disabled>
+              <span class="tier-details"><span class="tier-heading"><strong>Premium Visa</strong><span class="tier-status unavailable">Unavailable</span></span><span class="tier-price">$145 <small>sample price</small></span><small>Currently unavailable in this demo</small></span>
+            </label>
+            <label class="card-option">
+              <input type="radio" name="card-tier" value="World Elite Visa" data-price="200" disabled>
+              <span class="tier-details"><span class="tier-heading"><strong>World Elite Visa</strong><span class="tier-status unavailable">Unavailable</span></span><span class="tier-price">$200 <small>sample price</small></span><small>Currently unavailable in this demo</small></span>
+            </label>
+            <label class="card-option">
+              <input type="radio" name="card-tier" value="Business Visa" data-price="179" disabled>
+              <span class="tier-details"><span class="tier-heading"><strong>Business Visa</strong><span class="tier-status unavailable">Unavailable</span></span><span class="tier-price">$179 <small>sample price</small></span><small>Currently unavailable in this demo</small></span>
+            </label>
+          </fieldset>
+          <div class="selection-footer"><span class="selection-note" id="selection-status" role="status" aria-live="polite">Select an available card to continue.</span><button class="primary-button" id="confirm-card-selection" type="button" disabled>Confirm selection</button></div>
+        </section>
+
         <div class="notice"><strong>Demo disclaimer:</strong> This public dashboard is a front-end demonstration. Names, cards, statuses and activity are sample content only; there are no live accounts, balances, transactions, payments, card issuance or activation services.</div>
         <footer><span>© <span id="year"></span> Global Business Pay · Demo interface</span><span>Public sample workspace · No personal financial data</span></footer>
       </div>
@@ -265,9 +324,12 @@
     const dialogMessage = document.querySelector('#dialog-message');
     const dialogConfirm = document.querySelector('#dialog-confirm');
     const toast = document.querySelector('#toast');
+    const cardSelectionButton = document.querySelector('#confirm-card-selection');
+    const cardSelectionStatus = document.querySelector('#selection-status');
     let toastTimer;
     let activated = false;
     let cardFrozen = false;
+    let confirmedCard = '';
 
     function showToast(message) {
       toast.textContent = message;
@@ -322,6 +384,25 @@
       status.classList.toggle('paused', cardFrozen);
       event.currentTarget.textContent = cardFrozen ? 'Unfreeze demo card' : 'Freeze demo card';
       showToast(cardFrozen ? 'Demo card paused. No real card controls changed.' : 'Demo card resumed. No real card controls changed.');
+    });
+
+    document.querySelectorAll('input[name="card-tier"]').forEach((input) => {
+      input.addEventListener('change', () => {
+        confirmedCard = '';
+        cardSelectionButton.disabled = false;
+        cardSelectionButton.textContent = 'Confirm selection';
+        cardSelectionStatus.textContent = `${input.value} selected. Confirm to save this demo choice.`;
+      });
+    });
+
+    cardSelectionButton.addEventListener('click', () => {
+      const selectedCard = document.querySelector('input[name="card-tier"]:checked');
+      if (!selectedCard || selectedCard.disabled) return;
+      confirmedCard = selectedCard.value;
+      cardSelectionButton.textContent = 'Selection confirmed';
+      cardSelectionButton.disabled = true;
+      cardSelectionStatus.textContent = `${confirmedCard} confirmed for this demo.`;
+      showToast(`${confirmedCard} selected in the demo ($${selectedCard.dataset.price}). No real card will be ordered.`);
     });
 
     document.querySelector('#view-all').addEventListener('click', (event) => {
