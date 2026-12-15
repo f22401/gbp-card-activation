@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="General guidance for safely activating a payment card through its issuer. This site cannot activate or verify cards.">
-  <title>Card activation guidance</title>
+  <meta name="description" content="Global Business Pay account guidance for safely activating a payment card through its issuer. This page cannot activate or verify cards.">
+  <title>Global Business Pay account</title>
   <style>
     :root {
       --navy: #102b46;
@@ -76,14 +76,22 @@
 
     .dashboard-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(300px, .8fr); gap: 18px; }
     .card { background: white; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 5px 18px rgba(30,55,90,.045); }
-    .setup-panel { grid-column: 1 / -1; padding: 24px; }
+    .setup-panel { padding: 24px; }
     .setup-panel h3 { margin: 0 0 8px; font-size: 18px; }
     .setup-panel p { margin: 0 0 14px; color: var(--muted); }
     .setup-panel ul { margin: 0; padding-left: 21px; color: var(--ink); }
     .setup-panel li + li { margin-top: 8px; }
     .card-header { display: flex; align-items: center; justify-content: space-between; padding: 17px 19px 12px; }
+    .guidance-header { padding: 0 0 16px; }
     .card-header h3 { margin: 0; font-size: 15px; }
     .text-link { border: 0; background: none; color: var(--blue); font-weight: 750; font-size: 12px; cursor: pointer; }
+    .guidance-badge { padding: 5px 9px; border-radius: 999px; background: #edf1ff; color: var(--blue); font-size: 11px; font-weight: 800; }
+    .guidance-steps { display: grid; gap: 0; margin: 20px 0 0; padding: 0; list-style: none; }
+    .guidance-step { display: grid; grid-template-columns: 30px 1fr; align-items: start; gap: 11px; padding: 13px 0; border-top: 1px solid var(--line); }
+    .step-number { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 9px; background: #edf1ff; color: var(--blue); font-size: 12px; font-weight: 800; }
+    .guidance-step strong { display: block; font-size: 13px; }
+    .guidance-step p { margin: 2px 0 0; color: var(--muted); font-size: 12px; }
+    .info-mark { flex: none; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; background: #edf1ff; color: var(--blue); font-size: 12px; font-weight: 800; }
 
     .card-picker { margin-bottom: 18px; }
     .card-options { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; padding: 4px 19px 18px; }
@@ -236,41 +244,70 @@
   <div class="shell">
     <aside class="sidebar">
       <div class="brand">
-        <span class="brand-mark" aria-hidden="true">INFO</span>
-        <span class="brand-name">Card activation<br><span>guidance</span></span>
+        <span class="brand-mark" aria-hidden="true">GBP</span>
+        <span class="brand-name">Global Business<br><span>Pay</span></span>
       </div>
       <nav class="nav" aria-label="Main navigation">
-        <a class="active" href="#setup"><span class="nav-icon">ⓘ</span><span>Activation help</span></a>
+        <a class="active" href="#overview"><span class="nav-icon">⌂</span><span>Overview</span></a>
+        <a href="#activation-help"><span class="nav-icon">▣</span><span>Card guidance</span></a>
+        <a href="#security"><span class="nav-icon">◉</span><span>Security</span></a>
       </nav>
+      <div class="profile">
+        <div class="avatar" aria-hidden="true">B</div>
+        <div><strong>Global Business Pay</strong><span>Account overview</span></div>
+      </div>
     </aside>
 
     <main class="main">
       <header class="topbar">
-        <h1>Card activation guidance</h1>
+        <h1>Global Business Pay account</h1>
       </header>
 
       <div class="content">
-        <div class="welcome">
+        <div class="welcome" id="overview">
           <div>
-            <h2>Activate your card safely</h2>
-            <p>Card activation must be completed through the bank or issuer that provided your card.</p>
+            <h2>Welcome to your Global Business Pay account</h2>
+            <p>For card activation, use the official channel of the issuer that provided your card.</p>
           </div>
+          <div class="date-pill">Issuer-managed process</div>
         </div>
 
         <div class="dashboard-grid">
-          <section class="card setup-panel" id="setup" aria-labelledby="setup-title">
-            <h3 id="setup-title">Use your issuer’s official channel</h3>
-            <p>Open the issuer’s official mobile app or website, or call the phone number printed on your card. Follow their instructions to activate it and confirm its status.</p>
-            <h3>Protect your information</h3>
-            <ul>
-              <li>Activation and card status are managed by your issuer through its official channels.</li>
-              <li>Never share your card number, PIN, CVV, password, or one-time security code here or with someone claiming they can activate a card for a fee.</li>
-              <li>Only your issuer can confirm activation and provide your transaction history.</li>
-            </ul>
+          <section class="card setup-panel" id="activation-help" aria-labelledby="setup-title">
+            <div class="card-header guidance-header">
+              <h3 id="setup-title">Activate your card safely</h3>
+              <span class="guidance-badge">Guidance only</span>
+            </div>
+            <p>Card activation is managed by the bank or issuer that provided your card. Follow these steps in one of their official channels:</p>
+            <ol class="guidance-steps">
+              <li class="guidance-step">
+                <span class="step-number">1</span>
+                <div><strong>Open the issuer’s official app or website</strong><p>Use the app or web address you normally use for your account.</p></div>
+              </li>
+              <li class="guidance-step">
+                <span class="step-number">2</span>
+                <div><strong>Or call the number printed on your card</strong><p>Ask the issuer for help if you cannot use its app or website.</p></div>
+              </li>
+              <li class="guidance-step">
+                <span class="step-number">3</span>
+                <div><strong>Confirm activation with the issuer</strong><p>Only the issuer can verify your card’s status.</p></div>
+              </li>
+            </ol>
           </section>
+
+          <aside class="side-stack">
+            <section class="card" id="security" aria-labelledby="security-title">
+              <div class="card-header"><h3 id="security-title">Protect your information</h3></div>
+              <div class="security">
+                <div class="security-item"><span class="info-mark" aria-hidden="true">i</span><div><strong>Keep card details private</strong><p>Never share your card number, PIN, CVV, password, or one-time security code here.</p></div></div>
+                <div class="security-item"><span class="info-mark" aria-hidden="true">i</span><div><strong>Use official support only</strong><p>Be wary of anyone claiming they can activate a card for a fee.</p></div></div>
+                <div class="security-item"><span class="info-mark" aria-hidden="true">i</span><div><strong>Check activity with your issuer</strong><p>Your issuer can provide your transaction history.</p></div></div>
+              </div>
+            </section>
+          </aside>
         </div>
 
-        <footer>General information only · Not a bank, card issuer, or card-activation portal</footer>
+        <footer>Global Business Pay account guidance · This page does not access, activate, or verify accounts or cards.</footer>
       </div>
     </main>
   </div>
