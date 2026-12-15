@@ -3,10 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Global Business Pay account dashboard">
-  <title>Global Business Pay</title>
+  <meta name="description" content="Public demo dashboard for GBP card activation and business tools.">
+  <meta name="theme-color" content="#102a43">
+  <title>GBP Card Activation | Global Business Pay Demo</title>
   <style>
     :root {
+      color-scheme: light;
       --navy: #102a43;
       --navy-2: #173f5f;
       --ink: #18354a;
@@ -17,558 +19,329 @@
       --blue-soft: #edf3fb;
       --gold: #d9b55d;
       --page: #f4f7f8;
-      --white: #ffffff;
+      --white: #fff;
+      --shadow: 0 8px 26px rgba(30, 55, 90, .06);
     }
-
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
       min-height: 100vh;
-      font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      color: var(--ink);
       background: var(--page);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       line-height: 1.5;
     }
     button { font: inherit; }
+    button:focus-visible, a:focus-visible { outline: 3px solid #78a5d5; outline-offset: 3px; }
     .shell { min-height: 100vh; display: grid; grid-template-columns: 238px minmax(0, 1fr); }
     .sidebar {
-      position: sticky;
-      top: 0;
-      height: 100vh;
-      display: flex;
-      flex-direction: column;
-      padding: 27px 18px 20px;
-      background: var(--navy);
-      color: #cbd7e3;
+      position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column;
+      padding: 27px 18px 20px; background: var(--navy); color: #cbd7e3;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      min-height: 48px;
-      margin: 0 7px 29px;
-      color: white;
-      font-weight: 800;
-      letter-spacing: -.3px;
-    }
-    .brand-mark {
-      width: 43px;
-      height: 43px;
-      display: grid;
-      place-items: center;
-      border-radius: 12px;
-      background: #65bfa2;
-      color: white;
-      font-size: 18px;
-      box-shadow: 0 8px 18px rgba(0, 0, 0, .16);
-    }
+    .brand { display: flex; align-items: center; gap: 11px; min-height: 48px; margin: 0 7px 29px; color: white; font-weight: 800; }
+    .brand-mark { width: 43px; height: 43px; display: grid; place-items: center; border-radius: 12px; background: #65bfa2; color: white; font-size: 15px; box-shadow: 0 8px 18px rgba(0,0,0,.16); }
     .brand-name { font-size: 15px; line-height: 1.15; }
-    .brand-name span { display: block; color: #a8bac9; font-size: 10px; font-weight: 700; letter-spacing: 1.5px; margin-top: 4px; }
+    .brand-name small { display: block; margin-top: 5px; color: #a8bac9; font-size: 9px; font-weight: 700; letter-spacing: 1.4px; }
     .nav { display: grid; gap: 6px; }
-    .nav a {
-      min-height: 47px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 0 13px;
-      border-radius: 10px;
-      color: #b9c7d3;
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 700;
-    }
-    .nav a.active {
-      color: white;
-      background: rgba(101, 191, 162, .16);
-      box-shadow: inset 3px 0 #65bfa2;
-    }
-    .nav a:hover { color: white; background: rgba(255, 255, 255, .06); }
+    .nav a { min-height: 47px; display: flex; align-items: center; gap: 12px; padding: 0 13px; border-radius: 10px; color: #b9c7d3; text-decoration: none; font-size: 14px; font-weight: 700; }
+    .nav a.active, .nav a:hover { color: white; background: rgba(101,191,162,.16); }
+    .nav a.active { box-shadow: inset 3px 0 #65bfa2; }
     .nav-icon { width: 20px; text-align: center; font-size: 18px; }
-    .profile {
-      margin-top: auto;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 16px 7px 0;
-      border-top: 1px solid rgba(255, 255, 255, .11);
-    }
-    .avatar {
-      width: 38px;
-      height: 38px;
-      display: grid;
-      place-items: center;
-      border-radius: 50%;
-      background: #dcefe8;
-      color: #176d58;
-      font-size: 13px;
-      font-weight: 850;
-    }
-    .profile strong { display: block; color: white; font-size: 13px; }
-    .profile span { color: #96aabd; font-size: 11px; }
-
+    .demo-note { margin-top: auto; padding: 13px; border: 1px solid rgba(255,255,255,.13); border-radius: 11px; color: #cbd7e3; font-size: 11px; }
+    .demo-note strong { display: block; margin-bottom: 4px; color: white; font-size: 12px; }
     .main { min-width: 0; }
-    .topbar {
-      height: 76px;
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 42px;
-      background: rgba(255, 255, 255, .97);
-      border-bottom: 1px solid var(--line);
-      backdrop-filter: blur(12px);
-    }
-    .topbar h1 { margin: 0; font-size: 18px; letter-spacing: -.3px; }
-    .top-actions { display: flex; align-items: center; gap: 9px; }
-    .icon-button {
-      width: 40px;
-      height: 40px;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      background: white;
-      color: var(--ink);
-      cursor: pointer;
-    }
-    .primary-button {
-      min-height: 40px;
-      padding: 0 15px;
-      border: 0;
-      border-radius: 9px;
-      background: var(--navy);
-      color: white;
-      font-size: 13px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .content { max-width: 1380px; margin: auto; padding: 30px 42px 48px; }
-    .welcome {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      margin-bottom: 21px;
-    }
+    .topbar { height: 76px; position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; padding: 0 42px; background: rgba(255,255,255,.97); border-bottom: 1px solid var(--line); backdrop-filter: blur(12px); }
+    .topbar h1 { margin: 0; font-size: 17px; letter-spacing: -.3px; }
+    .top-actions { display: flex; align-items: center; gap: 10px; }
+    .demo-pill, .status-pill { display: inline-flex; align-items: center; gap: 7px; padding: 6px 10px; border-radius: 999px; background: var(--green-soft); color: #176d58; font-size: 11px; font-weight: 800; }
+    .demo-pill::before, .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #35a27e; }
+    .content { width: min(1380px, 100%); margin: auto; padding: 28px 42px 38px; }
+    .activation-banner { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 24px; padding: 23px 26px; border: 1px solid #cde5db; border-radius: 16px; background: linear-gradient(115deg,#eaf7f1,#f5faf7 70%,#edf6f5); box-shadow: var(--shadow); }
+    .eyebrow { margin: 0 0 5px; color: var(--green); font-size: 11px; font-weight: 850; letter-spacing: 1.2px; }
+    .activation-banner h2 { margin: 0; color: var(--navy); font-size: 22px; letter-spacing: -.5px; }
+    .activation-banner p { max-width: 680px; margin: 5px 0 0; color: #577064; font-size: 13px; }
+    .primary-button, .secondary-button, .small-button { min-height: 42px; padding: 0 16px; border: 0; border-radius: 9px; background: var(--navy); color: white; font-size: 12px; font-weight: 800; cursor: pointer; }
+    .primary-button:hover, .small-button:hover { background: var(--navy-2); }
+    .secondary-button { border: 1px solid var(--line); background: white; color: var(--ink); }
+    .secondary-button:hover { background: #f5f8fa; }
+    .welcome { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin: 24px 0 18px; }
     .welcome h2 { margin: 0 0 3px; font-size: 27px; letter-spacing: -.7px; }
-    .welcome p { margin: 0; color: var(--muted); font-size: 14px; }
-    .date-pill {
-      padding: 8px 12px;
-      border: 1px solid var(--line);
-      border-radius: 9px;
-      background: white;
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    .dashboard-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.55fr) minmax(300px, .75fr);
-      gap: 18px;
-    }
-    .card {
-      background: var(--white);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      box-shadow: 0 5px 18px rgba(30, 55, 90, .04);
-    }
-    .card-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 17px 20px 12px;
-    }
-    .card-header h3 { margin: 0; font-size: 15px; }
-    .text-link {
-      border: 0;
-      background: none;
-      color: #2d6591;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .balance-card {
-      min-height: 205px;
-      overflow: hidden;
-      background: linear-gradient(125deg, #173c57, #225a64 70%, #397f70);
-      color: white;
-    }
-    .balance-card .card-header { color: white; border-bottom: 1px solid rgba(255,255,255,.12); }
-    .balance-body { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 24px; padding: 24px 20px 20px; }
-    .balance-label { display: block; margin-bottom: 5px; color: #d0dde6; font-size: 12px; font-weight: 700; }
-    .balance-amount { margin: 0; font-size: 38px; line-height: 1.12; letter-spacing: -1.5px; }
-    .balance-amount span { font-size: 16px; letter-spacing: 0; }
-    .balance-meta { display: flex; gap: 25px; margin-top: 18px; }
-    .balance-meta span { display: block; color: #aec3ce; font-size: 10px; text-transform: uppercase; letter-spacing: .7px; }
-    .balance-meta strong { display: block; margin-top: 3px; font-size: 14px; }
-    .balance-actions { display: grid; gap: 8px; }
-    .balance-actions button {
-      min-width: 112px;
-      height: 38px;
-      border: 1px solid rgba(255,255,255,.22);
-      border-radius: 9px;
-      background: rgba(255,255,255,.12);
-      color: white;
-      font-size: 12px;
-      font-weight: 800;
-    }
-
-    .side-stack { display: grid; align-content: start; gap: 18px; }
-    .quick-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 4px 20px 20px; }
-    .action {
-      min-height: 92px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      border: 1px solid var(--line);
-      border-radius: 11px;
-      background: #fbfcfd;
-      color: var(--ink);
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .action:hover { border-color: #c8d5df; background: #f7fafb; }
-    .action-icon { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; background: var(--blue-soft); color: #3d7197; font-size: 16px; }
-
-    .activity { grid-column: 1 / -1; }
-    .activity-list { padding: 0 20px 12px; }
-    .activity-row {
-      display: grid;
-      grid-template-columns: 42px minmax(0, 1fr) auto;
-      align-items: center;
-      gap: 12px;
-      padding: 12px 0;
-      border-top: 1px solid var(--line);
-    }
+    .welcome p { margin: 0; color: var(--muted); font-size: 13px; }
+    .date-pill { padding: 8px 12px; border: 1px solid var(--line); border-radius: 9px; background: white; color: var(--muted); font-size: 11px; white-space: nowrap; }
+    .summary-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 14px; margin-bottom: 18px; }
+    .summary-card, .panel { border: 1px solid var(--line); border-radius: 14px; background: white; box-shadow: var(--shadow); }
+    .summary-card { min-height: 112px; padding: 16px 18px; }
+    .summary-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; color: var(--muted); font-size: 11px; font-weight: 700; }
+    .summary-icon { width: 31px; height: 31px; display: grid; place-items: center; border-radius: 9px; background: var(--blue-soft); color: #3d7197; font-size: 15px; }
+    .summary-card strong { display: block; margin-top: 8px; color: var(--navy); font-size: 18px; }
+    .summary-card small { color: var(--muted); font-size: 10px; }
+    .dashboard-grid { display: grid; grid-template-columns: minmax(0,1.35fr) minmax(290px,.85fr); gap: 16px; }
+    .panel-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 17px 19px 13px; }
+    .panel-header h3 { margin: 0; font-size: 14px; }
+    .subtle { color: var(--muted); font-size: 11px; }
+    .activation-panel { grid-column: 1 / -1; }
+    .activation-state { display: flex; align-items: center; gap: 8px; padding: 0 19px 13px; }
+    .steps { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 11px; padding: 0 19px 18px; }
+    .step { min-height: 103px; padding: 13px; border: 1px solid var(--line); border-radius: 11px; background: #fbfcfd; }
+    .step-number { width: 24px; height: 24px; display: grid; place-items: center; margin-bottom: 8px; border-radius: 50%; background: var(--blue-soft); color: #3d7197; font-size: 11px; font-weight: 850; }
+    .step strong { display: block; font-size: 12px; }
+    .step p { margin: 3px 0 0; color: var(--muted); font-size: 10px; }
+    .panel-actions { display: flex; justify-content: flex-end; gap: 9px; padding: 0 19px 18px; }
+    .cards-panel, .activity-panel, .tools-panel { min-width: 0; }
+    .demo-card-list { display: grid; gap: 10px; padding: 0 18px 18px; }
+    .demo-card { display: flex; align-items: center; gap: 12px; padding: 12px; border: 1px solid var(--line); border-radius: 11px; }
+    .card-art { width: 58px; height: 39px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 7px; background: linear-gradient(125deg,#1d6669,#163642); color: white; font-size: 9px; font-weight: 850; letter-spacing: .5px; }
+    .card-info { min-width: 0; flex: 1; }
+    .card-info strong { display: block; font-size: 11px; }
+    .card-info span { display: block; color: var(--muted); font-size: 10px; }
+    .card-status { padding: 4px 7px; border-radius: 999px; background: var(--green-soft); color: #176d58; font-size: 9px; font-weight: 850; white-space: nowrap; }
+    .card-status.paused { background: #fff3dc; color: #896322; }
+    .card-controls { display: flex; justify-content: flex-end; padding: 0 18px 18px; }
+    .small-button { min-height: 34px; padding: 0 11px; font-size: 10px; }
+    .activity-list { padding: 0 18px 10px; }
+    .activity-row { display: grid; grid-template-columns: 34px minmax(0,1fr) auto; align-items: center; gap: 10px; padding: 11px 0; border-top: 1px solid var(--line); }
     .activity-row:first-child { border-top: 0; }
-    .merchant-icon {
-      width: 42px;
-      height: 42px;
-      display: grid;
-      place-items: center;
-      border-radius: 11px;
-      background: #eef3f6;
-      color: #61758a;
-      font-size: 13px;
-      font-weight: 850;
-    }
-    .activity-name { font-size: 13px; font-weight: 850; }
-    .activity-meta { color: var(--muted); font-size: 12px; }
-    .amount { font-size: 13px; font-weight: 850; text-align: right; }
-    .amount.credit { color: var(--green); }
-
-    .limits { padding: 4px 20px 20px; }
-    .limit-row { display: grid; gap: 7px; margin-top: 12px; }
-    .limit-label { display: flex; justify-content: space-between; font-size: 12px; }
-    .limit-label strong { font-size: 12px; }
-    .limit-track { height: 7px; overflow: hidden; border-radius: 999px; background: #edf1f3; }
-    .limit-track span { display: block; height: 100%; border-radius: inherit; background: #65a88f; }
-
-    .cards-section { grid-column: 1 / -1; }
-    .card-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-      padding: 2px 20px 20px;
-    }
-    .product-card {
-      overflow: hidden;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      background: white;
-      transition: border-color .15s, box-shadow .15s, transform .15s;
-    }
-    .product-card:hover {
-      transform: translateY(-2px);
-      border-color: #b5c7d2;
-      box-shadow: 0 8px 18px rgba(30, 55, 90, .07);
-    }
-    .product-visual {
-      position: relative;
-      width: calc(100% - 28px);
-      aspect-ratio: 1.586 / 1;
-      margin: 14px auto 10px;
-      padding: 16px;
-      overflow: hidden;
-      border-radius: 12px;
-      color: white;
-      box-shadow: 0 10px 20px rgba(16, 43, 70, .16);
-    }
-    .product-visual::after {
-      content: "";
-      position: absolute;
-      right: -70px;
-      bottom: -110px;
-      width: 180px;
-      height: 180px;
-      border: 32px solid rgba(255, 255, 255, .08);
-      border-radius: 50%;
-    }
-    .product-visual.basic { background: linear-gradient(125deg, #63788a, #394e60); }
-    .product-visual.gold { background: linear-gradient(125deg, #b0914f, #66502a); }
-    .product-visual.premium { background: linear-gradient(125deg, #2d6492, #173b60); }
-    .product-visual.world { background: linear-gradient(125deg, #1d6669, #163642); }
-    .product-visual.elite { background: linear-gradient(125deg, #5e587c, #302f4d); }
-    .product-visual.business { background: linear-gradient(125deg, #55766c, #29423d); }
-    .product-card-top, .product-card-bottom {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .product-card-top { font-size: 11px; font-weight: 850; letter-spacing: .5px; }
-    .product-chip {
-      width: 34px;
-      height: 25px;
-      margin-top: 22px;
-      border: 1px solid rgba(255, 255, 255, .45);
-      border-radius: 6px;
-      background: linear-gradient(135deg, #f7dfa0, #c0a05a);
-    }
-    .product-card-bottom {
-      position: absolute;
-      left: 16px;
-      right: 16px;
-      bottom: 14px;
-      font-size: 10px;
-      letter-spacing: 1px;
-    }
-    .product-details { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 5px 14px 14px; }
-    .product-details strong { display: block; font-size: 13px; }
-    .product-details span { display: block; margin-top: 2px; color: var(--muted); font-size: 11px; }
-    .product-price { color: var(--ink); font-size: 16px; font-weight: 850; white-space: nowrap; }
-    .product-price small { display: block; color: var(--muted); font-size: 9px; font-weight: 700; text-align: right; }
-
-    footer {
-      display: flex;
-      justify-content: space-between;
-      margin-top: 23px;
-      padding-top: 17px;
-      border-top: 1px solid var(--line);
-      color: #8796a5;
-      font-size: 11px;
-    }
-    :focus-visible { outline: 3px solid #78a5d5; outline-offset: 3px; }
-
+    .activity-icon { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 9px; background: #eef3f6; color: #52718a; font-size: 13px; font-weight: 850; }
+    .activity-name { font-size: 11px; font-weight: 800; }
+    .activity-meta { color: var(--muted); font-size: 9px; }
+    .activity-status { color: #176d58; font-size: 9px; font-weight: 800; }
+    .activity-status.pending { color: #896322; }
+    .activity-row[hidden] { display: none; }
+    .tool-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; padding: 0 18px 18px; }
+    .tool-button { min-height: 72px; display: flex; align-items: center; gap: 9px; padding: 11px; border: 1px solid var(--line); border-radius: 10px; background: #fbfcfd; color: var(--ink); text-align: left; cursor: pointer; }
+    .tool-button:hover { border-color: #bdcdd7; background: #f5f9fa; }
+    .tool-button span:first-child { width: 29px; height: 29px; display: grid; place-items: center; border-radius: 8px; background: var(--blue-soft); color: #3d7197; }
+    .tool-button strong { display: block; font-size: 10px; }
+    .tool-button small { color: var(--muted); font-size: 9px; }
+    .notice { margin-top: 16px; padding: 12px 14px; border: 1px solid #dfe8ec; border-radius: 10px; background: #f8fafb; color: #637587; font-size: 10px; }
+    footer { display: flex; justify-content: space-between; gap: 12px; margin-top: 22px; padding-top: 15px; border-top: 1px solid var(--line); color: #8796a5; font-size: 10px; }
+    dialog { width: min(440px,calc(100% - 32px)); padding: 0; border: 0; border-radius: 15px; color: var(--ink); box-shadow: 0 20px 70px rgba(16,42,67,.25); }
+    dialog::backdrop { background: rgba(16,42,67,.45); backdrop-filter: blur(2px); }
+    .dialog-body { padding: 23px; }
+    .dialog-body h2 { margin: 0 0 8px; font-size: 19px; }
+    .dialog-body p { margin: 0; color: var(--muted); font-size: 13px; }
+    .dialog-actions { display: flex; justify-content: flex-end; gap: 9px; margin-top: 20px; }
+    .toast { position: fixed; right: 24px; bottom: 24px; z-index: 20; max-width: min(380px,calc(100vw - 32px)); padding: 13px 16px; border-radius: 10px; background: var(--navy); color: white; box-shadow: var(--shadow); font-size: 12px; }
+    .toast[hidden] { display: none; }
     @media (max-width: 1050px) {
-      .shell { grid-template-columns: 76px minmax(0, 1fr); }
+      .shell { grid-template-columns: 76px minmax(0,1fr); }
       .sidebar { align-items: center; padding: 24px 12px; }
       .brand { margin: 0 0 25px; }
-      .brand-name, .nav a span:last-child, .profile div { display: none; }
+      .brand-name, .nav a span:last-child, .demo-note { display: none; }
       .nav a { width: 52px; justify-content: center; padding: 0; }
-      .profile { padding: 14px 0 0; }
     }
     @media (max-width: 860px) {
+      .content { padding-inline: 25px; }
+      .topbar { padding-inline: 25px; }
+      .summary-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
       .dashboard-grid { grid-template-columns: 1fr; }
-      .activity { grid-column: auto; }
-      .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .activation-panel { grid-column: auto; }
     }
     @media (max-width: 640px) {
       .shell { display: block; }
-      .sidebar {
-        position: fixed;
-        z-index: 20;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        top: auto;
-        height: 64px;
-        padding: 7px 12px;
-        flex-direction: row;
-      }
-      .brand, .profile { display: none; }
-      .nav { width: 100%; grid-template-columns: repeat(4, 1fr); }
+      .sidebar { position: fixed; z-index: 10; inset: auto 0 0; height: 64px; padding: 7px 12px; flex-direction: row; }
+      .brand, .demo-note { display: none; }
+      .nav { width: 100%; grid-template-columns: repeat(4,1fr); }
       .nav a { width: auto; min-height: 50px; }
-      .topbar { height: 66px; padding: 0 18px; }
-      .topbar h1 { font-size: 16px; }
-      .icon-button { display: none; }
-      .content { padding: 22px 18px 88px; }
+      .topbar { height: 64px; padding: 0 16px; }
+      .topbar h1 { font-size: 14px; }
+      .demo-pill { padding: 5px 7px; font-size: 9px; }
+      .content { padding: 18px 15px 86px; }
+      .activation-banner { grid-template-columns: 1fr; gap: 14px; padding: 19px; }
+      .activation-banner h2 { font-size: 19px; }
+      .activation-banner .primary-button { justify-self: start; }
+      .welcome { align-items: flex-start; margin-top: 21px; }
       .welcome h2 { font-size: 23px; }
       .date-pill { display: none; }
-      .balance-body { grid-template-columns: 1fr; }
-      .balance-actions { grid-template-columns: 1fr 1fr; }
-      .balance-actions button { width: 100%; }
-      .quick-actions { padding-inline: 14px; }
-      .card-grid { grid-template-columns: 1fr; }
-      footer { margin-inline: 18px; }
+      .summary-grid { gap: 9px; }
+      .summary-card { min-height: 104px; padding: 13px; }
+      .steps { grid-template-columns: 1fr; }
+      .step { min-height: 0; }
+      .panel-actions { flex-wrap: wrap; }
+      footer { flex-direction: column; }
+      .toast { right: 16px; bottom: 78px; }
     }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; } }
   </style>
 </head>
 <body>
   <div class="shell">
     <aside class="sidebar">
-      <div class="brand">
-        <span class="brand-mark" aria-hidden="true">GBP</span>
-        <span class="brand-name">Global Business<br>Pay <span>BUSINESS ACCOUNT</span></span>
-      </div>
+      <div class="brand"><span class="brand-mark" aria-hidden="true">GBP</span><span class="brand-name">Global Business Pay<small>PUBLIC DEMO</small></span></div>
       <nav class="nav" aria-label="Main navigation">
-        <a class="active" href="#overview"><span class="nav-icon">⌂</span><span>Overview</span></a>
-        <a href="#activity"><span class="nav-icon">↻</span><span>Transactions</span></a>
-        <a href="#payments"><span class="nav-icon">⇄</span><span>Payments</span></a>
-        <a href="#cards"><span class="nav-icon">▰</span><span>Cards</span></a>
+        <a class="active" href="#overview"><span class="nav-icon" aria-hidden="true">⌂</span><span>Overview</span></a>
+        <a href="#activation"><span class="nav-icon" aria-hidden="true">✓</span><span>Activation</span></a>
+        <a href="#cards"><span class="nav-icon" aria-hidden="true">▰</span><span>Cards</span></a>
+        <a href="#activity"><span class="nav-icon" aria-hidden="true">↻</span><span>Activity</span></a>
       </nav>
-      <div class="profile">
-        <span class="avatar">OA</span>
-        <div><strong>Olivia Adams</strong><span>Account owner</span></div>
-      </div>
+      <div class="demo-note"><strong>Public demo workspace</strong>Sample interface only. No personal account data or live financial services are connected.</div>
     </aside>
 
-    <main class="main">
+    <main class="main" id="overview">
       <header class="topbar">
-        <h1>Global Business Pay</h1>
-        <div class="top-actions">
-          <button class="icon-button" aria-label="Notifications">●</button>
-          <button class="primary-button" type="button">Move money</button>
-        </div>
+        <h1>GBP Card Activation</h1>
+        <div class="top-actions"><span class="demo-pill">Sample workspace</span></div>
       </header>
 
       <div class="content">
-        <div class="welcome">
+        <section class="activation-banner" aria-labelledby="activation-banner-title">
           <div>
-            <h2>Good morning, Olivia</h2>
-            <p>Here is the latest view of your business accounts.</p>
+            <p class="eyebrow">GBP CARD ACTIVATION</p>
+            <h2 id="activation-banner-title">Set up your business card</h2>
+            <p>Explore the sample activation flow and card controls. This public demo does not issue or activate a real card.</p>
           </div>
-          <span class="date-pill">Monday, 15 December 2026</span>
-        </div>
+          <button class="primary-button" type="button" data-action="activation">Start demo activation</button>
+        </section>
 
-        <div class="dashboard-grid" id="overview">
-          <section class="card balance-card" aria-labelledby="balance-title">
-            <div class="card-header">
-              <h3 id="balance-title">Business account</h3>
-              <span>•••• 4821</span>
+        <section class="welcome" aria-label="Welcome">
+          <div><h2>Welcome, Donald</h2><p>Your sample business workspace at a glance. No account balances are shown.</p></div>
+          <span class="date-pill" id="today-date"></span>
+        </section>
+
+        <section class="summary-grid" aria-label="Workspace summary">
+          <article class="summary-card"><div class="summary-top"><span>Card activation</span><span class="summary-icon" aria-hidden="true">✓</span></div><strong id="summary-activation">Ready to start</strong><small>Demo activation flow</small></article>
+          <article class="summary-card"><div class="summary-top"><span>Team cards</span><span class="summary-icon" aria-hidden="true">▰</span></div><strong>2 demo cards</strong><small>Sample card controls</small></article>
+          <article class="summary-card"><div class="summary-top"><span>Recent activity</span><span class="summary-icon" aria-hidden="true">↻</span></div><strong>4 updates</strong><small>Example workspace events</small></article>
+          <article class="summary-card"><div class="summary-top"><span>Workspace status</span><span class="summary-icon" aria-hidden="true">●</span></div><strong>Demo mode</strong><small>No live account connected</small></article>
+        </section>
+
+        <div class="dashboard-grid">
+          <section class="panel activation-panel" id="activation" aria-labelledby="activation-title">
+            <div class="panel-header"><h3 id="activation-title">Card activation checklist</h3><span class="subtle" id="activation-progress">0 of 3 steps complete</span></div>
+            <div class="activation-state"><span class="status-pill"><span class="status-dot" aria-hidden="true"></span><span id="activation-status">Demo flow not started</span></span><span class="subtle">No card details needed</span></div>
+            <div class="steps">
+              <div class="step"><span class="step-number">1</span><strong>Review the demo</strong><p>See how the activation flow is organized.</p></div>
+              <div class="step"><span class="step-number">2</span><strong>Choose a card type</strong><p>Explore virtual and team card controls.</p></div>
+              <div class="step"><span class="step-number">3</span><strong>Complete demo activation</strong><p>Try the simulated confirmation safely.</p></div>
             </div>
-            <div class="balance-body">
-              <div>
-                <span class="balance-label">Available balance</span>
-                <p class="balance-amount">£48,250.80</p>
-                <div class="balance-meta">
-                  <div><span>Income</span><strong>£12,840.20</strong></div>
-                  <div><span>Outgoings</span><strong>£3,612.45</strong></div>
-                </div>
-              </div>
-              <div class="balance-actions" id="payments">
-                <button type="button">Add money</button>
-                <button type="button">Send payment</button>
-              </div>
+            <div class="panel-actions"><button class="secondary-button" type="button" data-action="help">How this demo works</button><button class="primary-button" id="complete-activation" type="button">Complete demo activation</button></div>
+          </section>
+
+          <section class="panel cards-panel" id="cards" aria-labelledby="cards-title">
+            <div class="panel-header"><h3 id="cards-title">Business cards</h3><span class="subtle">Sample controls</span></div>
+            <div class="demo-card-list">
+              <article class="demo-card"><div class="card-art" aria-hidden="true">GBP</div><div class="card-info"><strong>Virtual team card</strong><span>Sample card · No number displayed</span></div><span class="card-status" id="virtual-status">Active demo</span></article>
+              <article class="demo-card"><div class="card-art" aria-hidden="true">GBP</div><div class="card-info"><strong>Physical business card</strong><span>Sample card · Not issued</span></div><span class="card-status">Demo only</span></article>
+            </div>
+            <div class="card-controls"><button class="secondary-button" id="toggle-card" type="button">Freeze demo card</button></div>
+          </section>
+
+          <section class="panel tools-panel" id="payments" aria-labelledby="tools-title">
+            <div class="panel-header"><h3 id="tools-title">Business tools</h3><span class="subtle">Interactive preview</span></div>
+            <div class="tool-list">
+              <button class="tool-button" type="button" data-action="payments"><span aria-hidden="true">⇄</span><span><strong>Payments</strong><small>Preview payment tools</small></span></button>
+              <button class="tool-button" type="button" data-action="team"><span aria-hidden="true">♙</span><span><strong>Team access</strong><small>Manage sample roles</small></span></button>
+              <button class="tool-button" type="button" data-action="reports"><span aria-hidden="true">▤</span><span><strong>Reports</strong><small>View a demo summary</small></span></button>
+              <button class="tool-button" type="button" data-action="support"><span aria-hidden="true">?</span><span><strong>Help centre</strong><small>Learn about this demo</small></span></button>
             </div>
           </section>
 
-          <aside class="side-stack">
-            <section class="card" aria-labelledby="quick-title">
-              <div class="card-header"><h3 id="quick-title">Quick actions</h3></div>
-              <div class="quick-actions">
-                <button class="action" type="button"><span class="action-icon">＋</span><span>New payment</span></button>
-                <button class="action" type="button"><span class="action-icon">↓</span><span>Request</span></button>
-                <button class="action" type="button"><span class="action-icon">▰</span><span>Cards</span></button>
-              </div>
-            </section>
-            <section class="card" aria-labelledby="limit-title">
-              <div class="card-header"><h3 id="limit-title">Monthly card spend</h3><span class="text-link">Manage</span></div>
-              <div class="limits">
-                <div class="limit-row">
-                  <div class="limit-label"><span>Spent this month</span><strong>£6,240 / £12,000</strong></div>
-                  <div class="limit-track" aria-label="52 percent of monthly limit used"><span style="width:52%"></span></div>
-                </div>
-              </div>
-            </section>
-          </aside>
-
-          <section class="card cards-section" id="cards" aria-labelledby="cards-title">
-            <div class="card-header">
-              <h3 id="cards-title">Business cards</h3>
-              <button class="text-link" type="button">Order a card</button>
-            </div>
-            <div class="card-grid">
-              <article class="product-card">
-                <div class="product-visual basic">
-                  <div class="product-card-top"><span>GLOBAL BUSINESS PAY</span><span>GBP</span></div>
-                  <div class="product-chip"></div>
-                  <div class="product-card-bottom"><span>•••• 4821</span><span>BASIC</span></div>
-                </div>
-                <div class="product-details"><div><strong>Basic</strong><span>Everyday business spending</span></div><div class="product-price">£25<small>one-time</small></div></div>
-              </article>
-              <article class="product-card">
-                <div class="product-visual gold">
-                  <div class="product-card-top"><span>GLOBAL BUSINESS PAY</span><span>GBP</span></div>
-                  <div class="product-chip"></div>
-                  <div class="product-card-bottom"><span>•••• 4821</span><span>GOLD</span></div>
-                </div>
-                <div class="product-details"><div><strong>Gold</strong><span>Rewards and travel benefits</span></div><div class="product-price">£50<small>one-time</small></div></div>
-              </article>
-              <article class="product-card">
-                <div class="product-visual premium">
-                  <div class="product-card-top"><span>GLOBAL BUSINESS PAY</span><span>GBP</span></div>
-                  <div class="product-chip"></div>
-                  <div class="product-card-bottom"><span>•••• 4821</span><span>PREMIUM</span></div>
-                </div>
-                <div class="product-details"><div><strong>Premium</strong><span>Higher limits and support</span></div><div class="product-price">£75<small>one-time</small></div></div>
-              </article>
-              <article class="product-card">
-                <div class="product-visual world">
-                  <div class="product-card-top"><span>GLOBAL BUSINESS PAY</span><span>GBP</span></div>
-                  <div class="product-chip"></div>
-                  <div class="product-card-bottom"><span>•••• 4821</span><span>WORLD</span></div>
-                </div>
-                <div class="product-details"><div><strong>World</strong><span>International purchasing</span></div><div class="product-price">£100<small>one-time</small></div></div>
-              </article>
-              <article class="product-card">
-                <div class="product-visual elite">
-                  <div class="product-card-top"><span>GLOBAL BUSINESS PAY</span><span>GBP</span></div>
-                  <div class="product-chip"></div>
-                  <div class="product-card-bottom"><span>•••• 4821</span><span>ELITE</span></div>
-                </div>
-                <div class="product-details"><div><strong>Elite</strong><span>Priority service and perks</span></div><div class="product-price">£150<small>one-time</small></div></div>
-              </article>
-              <article class="product-card">
-                <div class="product-visual business">
-                  <div class="product-card-top"><span>GLOBAL BUSINESS PAY</span><span>GBP</span></div>
-                  <div class="product-chip"></div>
-                  <div class="product-card-bottom"><span>•••• 4821</span><span>BUSINESS</span></div>
-                </div>
-                <div class="product-details"><div><strong>Business</strong><span>Complete team controls</span></div><div class="product-price">£200<small>one-time</small></div></div>
-              </article>
-            </div>
-          </section>
-
-          <section class="card activity" id="activity" aria-labelledby="activity-title">
-            <div class="card-header">
-              <h3 id="activity-title">Recent activity</h3>
-              <button class="text-link" type="button">View all</button>
-            </div>
-            <div class="activity-list">
-              <div class="activity-row">
-                <span class="merchant-icon">AC</span>
-                <div><div class="activity-name">Acme Cloud Services</div><div class="activity-meta">Software · Today, 09:42</div></div>
-                <div class="amount">−£420.00</div>
-              </div>
-              <div class="activity-row">
-                <span class="merchant-icon">NW</span>
-                <div><div class="activity-name">Northwind Traders</div><div class="activity-meta">Payment received · Today, 08:15</div></div>
-                <div class="amount credit">+£8,250.00</div>
-              </div>
-              <div class="activity-row">
-                <span class="merchant-icon">OF</span>
-                <div><div class="activity-name">Office Furnishings Ltd</div><div class="activity-meta">Card payment · 14 Dec 2026</div></div>
-                <div class="amount">−£1,285.40</div>
-              </div>
-              <div class="activity-row">
-                <span class="merchant-icon">TG</span>
-                <div><div class="activity-name">The Green Market</div><div class="activity-meta">Card payment · 13 Dec 2026</div></div>
-                <div class="amount">−£184.75</div>
-              </div>
+          <section class="panel activity-panel" id="activity" aria-labelledby="activity-title">
+            <div class="panel-header"><h3 id="activity-title">Workspace activity</h3><button class="secondary-button" id="view-all" type="button" style="min-height:32px;padding:0 10px;font-size:10px">View all</button></div>
+            <div class="activity-list" id="activity-list">
+              <div class="activity-row"><span class="activity-icon" aria-hidden="true">✓</span><div><div class="activity-name">Demo workspace created</div><div class="activity-meta">Sample event · Today</div></div><span class="activity-status">Complete</span></div>
+              <div class="activity-row"><span class="activity-icon" aria-hidden="true">▰</span><div><div class="activity-name">Virtual team card added</div><div class="activity-meta">Sample card · Today</div></div><span class="activity-status">Active</span></div>
+              <div class="activity-row"><span class="activity-icon" aria-hidden="true">↻</span><div><div class="activity-name">Card settings reviewed</div><div class="activity-meta">Sample event · Yesterday</div></div><span class="activity-status">Complete</span></div>
+              <div class="activity-row" hidden><span class="activity-icon" aria-hidden="true">＋</span><div><div class="activity-name">Team member invited</div><div class="activity-meta">Sample event · 12 Dec</div></div><span class="activity-status pending">Pending</span></div>
+              <div class="activity-row" hidden><span class="activity-icon" aria-hidden="true">⚙</span><div><div class="activity-name">Workspace preferences updated</div><div class="activity-meta">Sample event · 10 Dec</div></div><span class="activity-status">Complete</span></div>
             </div>
           </section>
         </div>
 
-        <footer>
-          <span>© 2026 Global Business Pay</span>
-          <span>Demo account dashboard · No live transactions</span>
-        </footer>
+        <div class="notice"><strong>Demo disclaimer:</strong> This public dashboard is a front-end demonstration. Names, cards, statuses and activity are sample content only; there are no live accounts, balances, transactions, payments, card issuance or activation services.</div>
+        <footer><span>© <span id="year"></span> Global Business Pay · Demo interface</span><span>Public sample workspace · No personal financial data</span></footer>
       </div>
     </main>
   </div>
+
+  <dialog id="demo-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-body"><h2 id="dialog-title">Demo only</h2><p id="dialog-message">This action is a preview. No account, payment or card service is connected.</p><div class="dialog-actions"><button class="secondary-button" id="dialog-close" type="button">Close</button><button class="primary-button" id="dialog-confirm" type="button" hidden>Simulate activation</button></div></div>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script>
+    const dialog = document.querySelector('#demo-dialog');
+    const dialogMessage = document.querySelector('#dialog-message');
+    const dialogConfirm = document.querySelector('#dialog-confirm');
+    const toast = document.querySelector('#toast');
+    let toastTimer;
+    let activated = false;
+    let cardFrozen = false;
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { toast.hidden = true; }, 3200);
+    }
+
+    function openDemoDialog(message, canActivate = false) {
+      dialogMessage.textContent = message;
+      dialogConfirm.hidden = !canActivate;
+      if (typeof dialog.showModal === 'function') dialog.showModal();
+      else showToast(message);
+    }
+
+    document.querySelectorAll('[data-action]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const action = button.dataset.action;
+        if (action === 'activation') {
+          document.querySelector('#activation').scrollIntoView({ behavior: 'smooth', block: 'center' });
+          openDemoDialog('This safe simulation does not request card details or connect to a real issuer. You can try the demo confirmation.', true);
+        } else if (action === 'help') {
+          openDemoDialog('This public dashboard uses sample content. Buttons preview interface behavior only; do not enter or share payment or card information.');
+        } else {
+          const labels = { payments: 'Payment tools are shown for preview only. No money can be sent or received.', team: 'Team access is a sample interface. No invitations or account changes will be sent.', reports: 'Reports are not connected to financial data in this demo.', support: 'This is a public interface demo, not a financial service or support portal.' };
+          openDemoDialog(labels[action] || 'This feature is available as a visual demo only.');
+        }
+      });
+    });
+
+    document.querySelector('#complete-activation').addEventListener('click', () => {
+      openDemoDialog('Confirm the simulated activation? This only changes the demo screen. No real card will be activated or issued.', true);
+    });
+
+    dialogConfirm.addEventListener('click', () => {
+      activated = true;
+      document.querySelector('#activation-status').textContent = 'Demo activation complete';
+      document.querySelector('#activation-progress').textContent = '3 of 3 steps complete';
+      document.querySelector('#summary-activation').textContent = 'Demo complete';
+      document.querySelectorAll('.step-number').forEach((step) => { step.textContent = '✓'; step.style.background = 'var(--green-soft)'; step.style.color = 'var(--green)'; });
+      dialog.close();
+      showToast('Demo activation complete. No real card was activated.');
+    });
+
+    document.querySelector('#dialog-close').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
+
+    document.querySelector('#toggle-card').addEventListener('click', (event) => {
+      cardFrozen = !cardFrozen;
+      const status = document.querySelector('#virtual-status');
+      status.textContent = cardFrozen ? 'Paused demo' : 'Active demo';
+      status.classList.toggle('paused', cardFrozen);
+      event.currentTarget.textContent = cardFrozen ? 'Unfreeze demo card' : 'Freeze demo card';
+      showToast(cardFrozen ? 'Demo card paused. No real card controls changed.' : 'Demo card resumed. No real card controls changed.');
+    });
+
+    document.querySelector('#view-all').addEventListener('click', (event) => {
+      const hiddenRows = document.querySelectorAll('#activity-list .activity-row[hidden]');
+      const expand = hiddenRows.length > 0;
+      document.querySelectorAll('#activity-list .activity-row').forEach((row) => { row.hidden = !expand && row.dataset.initial !== 'true'; });
+      if (!document.querySelector('#activity-list .activity-row[data-initial="true"]')) {
+        document.querySelectorAll('#activity-list .activity-row').forEach((row, index) => { if (index < 3) row.dataset.initial = 'true'; });
+      }
+      event.currentTarget.textContent = expand ? 'Show less' : 'View all';
+    });
+
+    document.querySelectorAll('.nav a').forEach((link) => {
+      link.addEventListener('click', () => {
+        document.querySelectorAll('.nav a').forEach((item) => item.classList.remove('active'));
+        link.classList.add('active');
+      });
+    });
+    document.querySelector('#today-date').textContent = new Intl.DateTimeFormat(undefined, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date());
+    document.querySelector('#year').textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
