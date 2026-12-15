@@ -3,232 +3,319 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="General guidance for safely activating a payment card through its issuer. This site cannot activate or verify cards.">
-  <title>Card activation guidance</title>
+  <meta name="description" content="Global Business Pay account dashboard">
+  <title>Global Business Pay</title>
   <style>
     :root {
-      --navy: #102b46;
-      --ink: #172f46;
-      --muted: #6d7f91;
-      --blue: #2755a5;
-      --blue-2: #6484c4;
-      --green: #138568;
-      --pale: #f3f6f9;
-      --line: #e2e9ef;
-      --white: #fff;
+      --navy: #102a43;
+      --navy-2: #173f5f;
+      --ink: #18354a;
+      --muted: #718294;
+      --line: #e5ebef;
+      --green: #18846a;
+      --green-soft: #e8f6f1;
+      --blue-soft: #edf3fb;
+      --gold: #d9b55d;
+      --page: #f4f7f8;
+      --white: #ffffff;
     }
+
     * { box-sizing: border-box; }
     body {
       margin: 0;
       min-height: 100vh;
       font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       color: var(--ink);
-      background: #f3f6f9;
+      background: var(--page);
       line-height: 1.5;
     }
-    button, a { font: inherit; }
-    a { color: inherit; }
-    .shell { min-height: 100vh; display: grid; grid-template-columns: 240px minmax(0, 1fr); }
+    button { font: inherit; }
+    .shell { min-height: 100vh; display: grid; grid-template-columns: 238px minmax(0, 1fr); }
     .sidebar {
-      position: sticky; top: 0; height: 100vh;
-      display: flex; flex-direction: column;
-      padding: 26px 18px 22px;
-      background: linear-gradient(180deg, #102b46, #0c2238); color: #dbe8f5;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 27px 18px 20px;
+      background: var(--navy);
+      color: #cbd7e3;
     }
-    .brand { display: flex; align-items: center; gap: 11px; padding: 0 7px 28px; font-weight: 800; color: white; }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-height: 48px;
+      margin: 0 7px 29px;
+      color: white;
+      font-weight: 800;
+      letter-spacing: -.3px;
+    }
     .brand-mark {
-      width: 42px; height: 42px; display: grid; place-items: center; flex: none;
-      border-radius: 13px; background: linear-gradient(145deg, #d6f1e7, #a4d8c6);
-      color: #145a4b; font-size: 11px; letter-spacing: -.3px;
-      box-shadow: 0 8px 20px rgba(0,0,0,.14);
+      width: 43px;
+      height: 43px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: #65bfa2;
+      color: white;
+      font-size: 18px;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, .16);
     }
-    .brand-name { font-size: 14px; line-height: 1.2; letter-spacing: -.2px; }
-    .brand-name span { color: #a9c5d5; font-weight: 600; }
+    .brand-name { font-size: 15px; line-height: 1.15; }
+    .brand-name span { display: block; color: #a8bac9; font-size: 10px; font-weight: 700; letter-spacing: 1.5px; margin-top: 4px; }
     .nav { display: grid; gap: 6px; }
     .nav a {
-      display: flex; align-items: center; gap: 12px;
-      min-height: 46px; padding: 0 13px;
-      border-radius: 10px; text-decoration: none; transition: background .15s, color .15s;
-      color: #aebed0; font-size: 14px; font-weight: 650;
+      min-height: 47px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 13px;
+      border-radius: 10px;
+      color: #b9c7d3;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
     }
-    .nav a.active { background: rgba(203,235,222,.13); color: white; box-shadow: inset 3px 0 #72c5a5; }
-    .nav a:hover { background: rgba(255,255,255,.06); color: white; }
-    .nav-icon { width: 20px; text-align: center; font-size: 17px; color: #b7c9d8; }
-    .profile { margin-top: auto; display: flex; align-items: center; gap: 10px; padding: 16px 7px 0; border-top: 1px solid rgba(255,255,255,.12); }
-    .avatar { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: #d9eee6; color: #145a4b; font-weight: 800; }
+    .nav a.active {
+      color: white;
+      background: rgba(101, 191, 162, .16);
+      box-shadow: inset 3px 0 #65bfa2;
+    }
+    .nav a:hover { color: white; background: rgba(255, 255, 255, .06); }
+    .nav-icon { width: 20px; text-align: center; font-size: 18px; }
+    .profile {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 7px 0;
+      border-top: 1px solid rgba(255, 255, 255, .11);
+    }
+    .avatar {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #dcefe8;
+      color: #176d58;
+      font-size: 13px;
+      font-weight: 850;
+    }
     .profile strong { display: block; color: white; font-size: 13px; }
-    .profile span { color: #93a8be; font-size: 12px; }
+    .profile span { color: #96aabd; font-size: 11px; }
 
     .main { min-width: 0; }
     .topbar {
-      height: 76px; display: flex; align-items: center; justify-content: space-between;
-      padding: 0 42px; background: rgba(255,255,255,.96); border-bottom: 1px solid var(--line);
-      position: sticky; top: 0; z-index: 10; backdrop-filter: blur(12px);
+      height: 76px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 42px;
+      background: rgba(255, 255, 255, .97);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(12px);
     }
-    .topbar h1 { margin: 0; font-size: 19px; letter-spacing: -.3px; }
-    .top-actions { display: flex; align-items: center; gap: 10px; }
-    .icon-button { width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 10px; background: white; cursor: pointer; color: var(--ink); }
-    .content { width: min(1340px, 100%); margin: auto; padding: 30px 42px 50px; }
-    .welcome { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 20px; }
+    .topbar h1 { margin: 0; font-size: 18px; letter-spacing: -.3px; }
+    .top-actions { display: flex; align-items: center; gap: 9px; }
+    .icon-button {
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: white;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .primary-button {
+      min-height: 40px;
+      padding: 0 15px;
+      border: 0;
+      border-radius: 9px;
+      background: var(--navy);
+      color: white;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .content { max-width: 1380px; margin: auto; padding: 30px 42px 48px; }
+    .welcome {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 21px;
+    }
     .welcome h2 { margin: 0 0 3px; font-size: 27px; letter-spacing: -.7px; }
-    .welcome p { margin: 0; color: var(--muted); }
-    .date-pill { padding: 8px 12px; border: 1px solid var(--line); border-radius: 9px; background: white; color: var(--muted); font-size: 12px; box-shadow: 0 2px 6px rgba(22,47,70,.025); }
+    .welcome p { margin: 0; color: var(--muted); font-size: 14px; }
+    .date-pill {
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: white;
+      color: var(--muted);
+      font-size: 12px;
+    }
 
-    .dashboard-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(300px, .8fr); gap: 18px; }
-    .card { background: white; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 5px 18px rgba(30,55,90,.045); }
-    .setup-panel { grid-column: 1 / -1; padding: 24px; }
-    .setup-panel h3 { margin: 0 0 8px; font-size: 18px; }
-    .setup-panel p { margin: 0 0 14px; color: var(--muted); }
-    .setup-panel ul { margin: 0; padding-left: 21px; color: var(--ink); }
-    .setup-panel li + li { margin-top: 8px; }
-    .card-header { display: flex; align-items: center; justify-content: space-between; padding: 17px 19px 12px; }
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(300px, .75fr);
+      gap: 18px;
+    }
+    .card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      box-shadow: 0 5px 18px rgba(30, 55, 90, .04);
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 17px 20px 12px;
+    }
     .card-header h3 { margin: 0; font-size: 15px; }
-    .text-link { border: 0; background: none; color: var(--blue); font-weight: 750; font-size: 12px; cursor: pointer; }
-
-    .card-picker { margin-bottom: 18px; }
-    .card-options { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; padding: 4px 19px 18px; }
-    .card-option {
-      display: flex; flex-direction: column; gap: 9px; min-width: 0;
-      padding: 10px; border: 1px solid var(--line); border-radius: 12px;
-      background: white; cursor: pointer; transition: border-color .15s, box-shadow .15s, transform .15s;
+    .text-link {
+      border: 0;
+      background: none;
+      color: #2d6591;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
     }
-    .card-option:hover, .card-option:focus-within { border-color: #9db8d5; transform: translateY(-2px); }
-    .card-option.selected { border-color: var(--blue); box-shadow: 0 0 0 2px rgba(39,85,165,.12), 0 5px 14px rgba(39,85,165,.08); }
-    .card-option.unavailable { cursor: not-allowed; }
-    .mini-card {
-      position: relative; display: flex; flex-direction: column; justify-content: space-between;
-      width: 100%; aspect-ratio: 1.586 / 1; min-height: 76px; overflow: hidden;
-      padding: 10px; border-radius: 9px; color: white; isolation: isolate;
-      box-shadow: 0 5px 12px rgba(16,43,70,.15);
+    .balance-card {
+      min-height: 205px;
+      overflow: hidden;
+      background: linear-gradient(125deg, #173c57, #225a64 70%, #397f70);
+      color: white;
     }
-    .mini-card::after { content: ""; position: absolute; z-index: -1; width: 105px; height: 105px; right: -56px; bottom: -73px; border: 22px solid rgba(255,255,255,.12); border-radius: 50%; }
-    .mini-card--basic { background: linear-gradient(130deg, #718093, #4a5b70); }
-    .mini-card--gold { background: linear-gradient(130deg, #a98238, #5f4b24); }
-    .mini-card--premium { background: linear-gradient(130deg, #315c91, #203b63); }
-    .mini-card--world { background: linear-gradient(130deg, #194c52, #102d3a); }
-    .mini-card--elite { background: linear-gradient(130deg, #565078, #292943); }
-    .mini-card--business { background: linear-gradient(130deg, #526c64, #233e3c); }
-    .card-option.unavailable .mini-card { filter: grayscale(.85); opacity: .7; }
-    .mini-card-top, .mini-card-bottom { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-    .mini-card-brand { font-size: 9px; font-weight: 800; letter-spacing: .3px; }
-    .mini-chip { width: 20px; height: 15px; border: 1px solid rgba(255,255,255,.4); border-radius: 4px; background: linear-gradient(135deg,#f6d98d,#cda84c); }
-    .mini-card-type { font-size: 9px; font-weight: 800; letter-spacing: .55px; }
-    .mini-card-number { font-size: 8px; letter-spacing: 1px; opacity: .9; white-space: nowrap; }
-    .card-option-details { display: grid; gap: 4px; min-width: 0; }
-    .card-option-heading, .card-option-bottom { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-    .card-option strong { overflow: hidden; font-size: 12px; line-height: 1.35; text-overflow: ellipsis; white-space: nowrap; }
-    .card-option input { width: 15px; height: 15px; flex: none; margin: 0; accent-color: var(--blue); }
-    .availability { align-self: flex-start; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 800; }
-    .availability.available { color: #087849; background: #e8f8f1; }
-    .availability.unavailable { color: #69798a; background: #edf1f5; }
-    .card-option-bottom .availability { padding: 2px 6px; font-size: 9px; }
-    .card-price { color: var(--muted); font-size: 11px; font-weight: 700; white-space: nowrap; }
-
-    .payment-card {
-      position: relative; width: calc(100% - 38px); max-width: 500px; aspect-ratio: 1.586 / 1;
-      min-height: 0; margin: 0 auto 20px;
-      overflow: hidden; border-radius: 17px; color: white;
-      background: linear-gradient(125deg, #123b5a 0%, #1a5b68 62%, #26836d 100%);
-      padding: 26px;
-      box-shadow: 0 15px 32px rgba(16,68,79,.2);
-    }
-    .payment-card::after { content:""; position:absolute; width:270px; height:270px; border:55px solid rgba(255,255,255,.07); border-radius:50%; right:-150px; bottom:-170px; }
-    .card-top { display:flex; justify-content:space-between; align-items:center; }
-    .card-type { font-size:13px; font-weight:800; letter-spacing:.8px; }
-    .chip { width:42px; height:32px; border-radius:8px; background:linear-gradient(135deg,#f6d98d,#cda84c); border:1px solid rgba(255,255,255,.5); }
-    .cardholder { display:flex; flex-direction:column; gap:3px; margin-top:52px; }
-    .cardholder span { color:#dfe5ff; font-size:11px; font-weight:700; letter-spacing:1px; text-transform:uppercase; }
-    .cardholder strong { font-size:18px; letter-spacing:.4px; }
-    .card-bottom { position:absolute; left:28px; right:28px; bottom:24px; display:flex; justify-content:space-between; align-items:flex-end; }
-    .card-number { font-size:15px; letter-spacing:2px; }
-    .status { display:inline-flex; align-items:center; gap:7px; border-radius:999px; padding:7px 10px; background:rgba(255,255,255,.14); font-size:12px; }
-    .status-dot { width:7px; height:7px; border-radius:50%; background:#66e8b3; }
-
-    .side-stack { display:grid; gap:18px; }
-    .quick-actions { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; padding:4px 20px 20px; }
-    .action { border:1px solid var(--line); border-radius:12px; background:#fbfcfe; min-height:92px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; text-align:center; color:var(--ink); text-decoration:none; font-size:12px; font-weight:750; }
-    .action:hover { border-color:#cbd6e8; background:#f7f9fd; }
-    .action-icon { width:34px; height:34px; border-radius:10px; display:grid; place-items:center; background:#edf1ff; color:var(--blue); font-size:16px; }
-
-    .security { padding:4px 20px 20px; }
-    .security-item { display:flex; gap:11px; padding:11px 0; border-bottom:1px solid var(--line); }
-    .security-item:last-child { border:0; }
-    .check { flex:none; width:24px; height:24px; border-radius:50%; display:grid; place-items:center; background:#e8f8f1; color:var(--green); font-size:12px; }
-    .security-item strong { display:block; font-size:13px; }
-    .security-item p { margin:2px 0 0; color:var(--muted); font-size:12px; }
-
-    .activity { grid-column:1 / -1; }
-    .activity-list { padding:0 20px 12px; }
-    .activity-row { display:grid; grid-template-columns:42px 1fr auto; align-items:center; gap:12px; padding:12px 0; border-top:1px solid var(--line); }
-    .activity-row:first-child { border-top:0; }
-    .merchant-icon { width:42px; height:42px; border-radius:11px; display:grid; place-items:center; background:#f1f4f9; font-weight:800; color:#61758c; }
-    .activity-name { font-size:13px; font-weight:800; }
-    .activity-meta { color:var(--muted); font-size:12px; }
-    .amount { font-size:13px; font-weight:800; text-align:right; }
-    .amount.credit { color:var(--green); }
-
-    .chat-launcher {
-      position: fixed; right: 28px; bottom: 28px; z-index: 30;
-      width: 56px; height: 56px; border: 0; border-radius: 50%;
-      display: grid; place-items: center; background: #25d366; color: white;
-      box-shadow: 0 10px 28px rgba(37,211,102,.35);
-      text-decoration: none; font-size: 26px; font-weight: 800;
-    }
-    .chat-launcher:hover { background: #1ebe5b; }
-    .chat-launcher::after {
-      content: "Chat with us";
-      position: absolute; right: 66px; white-space: nowrap;
-      padding: 8px 10px; border-radius: 8px;
-      background: var(--navy); color: white; font-size: 12px;
-      box-shadow: 0 5px 15px rgba(7,29,51,.16);
+    .balance-card .card-header { color: white; border-bottom: 1px solid rgba(255,255,255,.12); }
+    .balance-body { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 24px; padding: 24px 20px 20px; }
+    .balance-label { display: block; margin-bottom: 5px; color: #d0dde6; font-size: 12px; font-weight: 700; }
+    .balance-amount { margin: 0; font-size: 38px; line-height: 1.12; letter-spacing: -1.5px; }
+    .balance-amount span { font-size: 16px; letter-spacing: 0; }
+    .balance-meta { display: flex; gap: 25px; margin-top: 18px; }
+    .balance-meta span { display: block; color: #aec3ce; font-size: 10px; text-transform: uppercase; letter-spacing: .7px; }
+    .balance-meta strong { display: block; margin-top: 3px; font-size: 14px; }
+    .balance-actions { display: grid; gap: 8px; }
+    .balance-actions button {
+      min-width: 112px;
+      height: 38px;
+      border: 1px solid rgba(255,255,255,.22);
+      border-radius: 9px;
+      background: rgba(255,255,255,.12);
+      color: white;
+      font-size: 12px;
+      font-weight: 800;
     }
 
-    footer { margin:24px 38px 0; padding-top:18px; border-top:1px solid var(--line); color:#8796a7; font-size:11px; }
+    .side-stack { display: grid; align-content: start; gap: 18px; }
+    .quick-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 4px 20px 20px; }
+    .action {
+      min-height: 92px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: #fbfcfd;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .action:hover { border-color: #c8d5df; background: #f7fafb; }
+    .action-icon { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; background: var(--blue-soft); color: #3d7197; font-size: 16px; }
+
+    .activity { grid-column: 1 / -1; }
+    .activity-list { padding: 0 20px 12px; }
+    .activity-row {
+      display: grid;
+      grid-template-columns: 42px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      border-top: 1px solid var(--line);
+    }
+    .activity-row:first-child { border-top: 0; }
+    .merchant-icon {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 11px;
+      background: #eef3f6;
+      color: #61758a;
+      font-size: 13px;
+      font-weight: 850;
+    }
+    .activity-name { font-size: 13px; font-weight: 850; }
+    .activity-meta { color: var(--muted); font-size: 12px; }
+    .amount { font-size: 13px; font-weight: 850; text-align: right; }
+    .amount.credit { color: var(--green); }
+
+    .limits { padding: 4px 20px 20px; }
+    .limit-row { display: grid; gap: 7px; margin-top: 12px; }
+    .limit-label { display: flex; justify-content: space-between; font-size: 12px; }
+    .limit-label strong { font-size: 12px; }
+    .limit-track { height: 7px; overflow: hidden; border-radius: 999px; background: #edf1f3; }
+    .limit-track span { display: block; height: 100%; border-radius: inherit; background: #65a88f; }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 23px;
+      padding-top: 17px;
+      border-top: 1px solid var(--line);
+      color: #8796a5;
+      font-size: 11px;
+    }
     :focus-visible { outline: 3px solid #78a5d5; outline-offset: 3px; }
-    @media (max-width:1100px) {
+
+    @media (max-width: 1050px) {
       .shell { grid-template-columns: 76px minmax(0, 1fr); }
-      .sidebar { padding:24px 12px; align-items:center; }
-      .brand { padding:0 0 25px; }
-      .brand-name, .nav a span:last-child, .profile div { display:none; }
-      .nav a { width:52px; justify-content:center; padding:0; }
-      .profile { padding:14px 0 0; }
-      .card-options { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .sidebar { align-items: center; padding: 24px 12px; }
+      .brand { margin: 0 0 25px; }
+      .brand-name, .nav a span:last-child, .profile div { display: none; }
+      .nav a { width: 52px; justify-content: center; padding: 0; }
+      .profile { padding: 14px 0 0; }
     }
-    @media (max-width:980px) {
-      .dashboard-grid { grid-template-columns:1fr; }
-      .activity { grid-column:auto; }
+    @media (max-width: 860px) {
+      .dashboard-grid { grid-template-columns: 1fr; }
+      .activity { grid-column: auto; }
     }
-    @media (max-width:760px) {
-      .card-options { grid-template-columns:repeat(2, minmax(0, 1fr)); }
-    }
-    @media (max-width:640px) {
-      .shell { display:block; }
-      .sidebar { position:fixed; z-index:20; bottom:0; left:0; right:0; top:auto; height:64px; padding:7px 12px; flex-direction:row; }
-      .brand, .profile { display:none; }
-      .nav { width:100%; grid-template-columns:repeat(4,1fr); }
-      .nav a { width:auto; min-height:50px; }
-      .topbar { height:66px; padding:0 18px; }
-      .topbar h1 { font-size:17px; }
-      .icon-button { display:none; }
-      .content { padding:22px 18px 90px; }
-      .welcome { align-items:flex-start; }
-      .welcome h2 { font-size:24px; }
-      .date-pill { display:none; }
-      .card-options { gap:8px; padding:4px 14px 14px; }
-      .card-option { min-height:120px; padding:12px; }
-      .payment-card { width: calc(100% - 28px); padding: 22px; }
-      .chat-launcher { right:18px; bottom:82px; }
-      .chat-launcher::after { display:none; }
-      footer { margin:20px 18px 0; }
-    }
-    @media (max-width:480px) {
-      .topbar { padding:0 14px; }
-      .topbar h1 { font-size:15px; }
-      .top-actions { gap:6px; }
-      .card-options { grid-template-columns:repeat(2, minmax(0, 1fr)); }
-    }
-    @media (max-width:380px) {
-      .card-options { grid-template-columns:1fr; }
+    @media (max-width: 640px) {
+      .shell { display: block; }
+      .sidebar {
+        position: fixed;
+        z-index: 20;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        top: auto;
+        height: 64px;
+        padding: 7px 12px;
+        flex-direction: row;
+      }
+      .brand, .profile { display: none; }
+      .nav { width: 100%; grid-template-columns: repeat(4, 1fr); }
+      .nav a { width: auto; min-height: 50px; }
+      .topbar { height: 66px; padding: 0 18px; }
+      .topbar h1 { font-size: 16px; }
+      .icon-button { display: none; }
+      .content { padding: 22px 18px 88px; }
+      .welcome h2 { font-size: 23px; }
+      .date-pill { display: none; }
+      .balance-body { grid-template-columns: 1fr; }
+      .balance-actions { grid-template-columns: 1fr 1fr; }
+      .balance-actions button { width: 100%; }
+      .quick-actions { padding-inline: 14px; }
+      footer { margin-inline: 18px; }
     }
   </style>
 </head>
@@ -236,41 +323,115 @@
   <div class="shell">
     <aside class="sidebar">
       <div class="brand">
-        <span class="brand-mark" aria-hidden="true">INFO</span>
-        <span class="brand-name">Card activation<br><span>guidance</span></span>
+        <span class="brand-mark" aria-hidden="true">GBP</span>
+        <span class="brand-name">Global Business<br>Pay <span>BUSINESS ACCOUNT</span></span>
       </div>
       <nav class="nav" aria-label="Main navigation">
-        <a class="active" href="#setup"><span class="nav-icon">ⓘ</span><span>Activation help</span></a>
+        <a class="active" href="#overview"><span class="nav-icon">⌂</span><span>Overview</span></a>
+        <a href="#activity"><span class="nav-icon">↻</span><span>Transactions</span></a>
+        <a href="#payments"><span class="nav-icon">⇄</span><span>Payments</span></a>
+        <a href="#cards"><span class="nav-icon">▰</span><span>Cards</span></a>
       </nav>
+      <div class="profile">
+        <span class="avatar">OA</span>
+        <div><strong>Olivia Adams</strong><span>Account owner</span></div>
+      </div>
     </aside>
 
     <main class="main">
       <header class="topbar">
-        <h1>Card activation guidance</h1>
+        <h1>Global Business Pay</h1>
+        <div class="top-actions">
+          <button class="icon-button" aria-label="Notifications">●</button>
+          <button class="primary-button" type="button">Move money</button>
+        </div>
       </header>
 
       <div class="content">
         <div class="welcome">
           <div>
-            <h2>Activate your card safely</h2>
-            <p>Card activation must be completed through the bank or issuer that provided your card.</p>
+            <h2>Good morning, Olivia</h2>
+            <p>Here is the latest view of your business accounts.</p>
           </div>
+          <span class="date-pill">Monday, 15 December 2026</span>
         </div>
 
-        <div class="dashboard-grid">
-          <section class="card setup-panel" id="setup" aria-labelledby="setup-title">
-            <h3 id="setup-title">Use your issuer’s official channel</h3>
-            <p>Open the issuer’s official mobile app or website, or call the phone number printed on your card. Follow their instructions to activate it and confirm its status.</p>
-            <h3>Protect your information</h3>
-            <ul>
-              <li>Activation and card status are managed by your issuer through its official channels.</li>
-              <li>Never share your card number, PIN, CVV, password, or one-time security code here or with someone claiming they can activate a card for a fee.</li>
-              <li>Only your issuer can confirm activation and provide your transaction history.</li>
-            </ul>
+        <div class="dashboard-grid" id="overview">
+          <section class="card balance-card" aria-labelledby="balance-title">
+            <div class="card-header">
+              <h3 id="balance-title">Business account</h3>
+              <span>•••• 4821</span>
+            </div>
+            <div class="balance-body">
+              <div>
+                <span class="balance-label">Available balance</span>
+                <p class="balance-amount">£48,250.80</p>
+                <div class="balance-meta">
+                  <div><span>Income</span><strong>£12,840.20</strong></div>
+                  <div><span>Outgoings</span><strong>£3,612.45</strong></div>
+                </div>
+              </div>
+              <div class="balance-actions" id="payments">
+                <button type="button">Add money</button>
+                <button type="button">Send payment</button>
+              </div>
+            </div>
+          </section>
+
+          <aside class="side-stack">
+            <section class="card" aria-labelledby="quick-title">
+              <div class="card-header"><h3 id="quick-title">Quick actions</h3></div>
+              <div class="quick-actions">
+                <button class="action" type="button"><span class="action-icon">＋</span><span>New payment</span></button>
+                <button class="action" type="button"><span class="action-icon">↓</span><span>Request</span></button>
+                <button class="action" type="button" id="cards"><span class="action-icon">▰</span><span>Cards</span></button>
+              </div>
+            </section>
+            <section class="card" aria-labelledby="limit-title">
+              <div class="card-header"><h3 id="limit-title">Monthly card spend</h3><span class="text-link">Manage</span></div>
+              <div class="limits">
+                <div class="limit-row">
+                  <div class="limit-label"><span>Spent this month</span><strong>£6,240 / £12,000</strong></div>
+                  <div class="limit-track" aria-label="52 percent of monthly limit used"><span style="width:52%"></span></div>
+                </div>
+              </div>
+            </section>
+          </aside>
+
+          <section class="card activity" id="activity" aria-labelledby="activity-title">
+            <div class="card-header">
+              <h3 id="activity-title">Recent activity</h3>
+              <button class="text-link" type="button">View all</button>
+            </div>
+            <div class="activity-list">
+              <div class="activity-row">
+                <span class="merchant-icon">AC</span>
+                <div><div class="activity-name">Acme Cloud Services</div><div class="activity-meta">Software · Today, 09:42</div></div>
+                <div class="amount">−£420.00</div>
+              </div>
+              <div class="activity-row">
+                <span class="merchant-icon">NW</span>
+                <div><div class="activity-name">Northwind Traders</div><div class="activity-meta">Payment received · Today, 08:15</div></div>
+                <div class="amount credit">+£8,250.00</div>
+              </div>
+              <div class="activity-row">
+                <span class="merchant-icon">OF</span>
+                <div><div class="activity-name">Office Furnishings Ltd</div><div class="activity-meta">Card payment · 14 Dec 2026</div></div>
+                <div class="amount">−£1,285.40</div>
+              </div>
+              <div class="activity-row">
+                <span class="merchant-icon">TG</span>
+                <div><div class="activity-name">The Green Market</div><div class="activity-meta">Card payment · 13 Dec 2026</div></div>
+                <div class="amount">−£184.75</div>
+              </div>
+            </div>
           </section>
         </div>
 
-        <footer>General information only · Not a bank, card issuer, or card-activation portal</footer>
+        <footer>
+          <span>© 2026 Global Business Pay</span>
+          <span>Demo account dashboard · No live transactions</span>
+        </footer>
       </div>
     </main>
   </div>
