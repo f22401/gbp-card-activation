@@ -266,6 +266,82 @@
     .limit-track { height: 7px; overflow: hidden; border-radius: 999px; background: #edf1f3; }
     .limit-track span { display: block; height: 100%; border-radius: inherit; background: #65a88f; }
 
+    .cards-section { grid-column: 1 / -1; }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      padding: 2px 20px 20px;
+    }
+    .product-card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: white;
+      transition: border-color .15s, box-shadow .15s, transform .15s;
+    }
+    .product-card:hover {
+      transform: translateY(-2px);
+      border-color: #b5c7d2;
+      box-shadow: 0 8px 18px rgba(30, 55, 90, .07);
+    }
+    .product-visual {
+      position: relative;
+      width: calc(100% - 28px);
+      aspect-ratio: 1.586 / 1;
+      margin: 14px auto 10px;
+      padding: 16px;
+      overflow: hidden;
+      border-radius: 12px;
+      color: white;
+      box-shadow: 0 10px 20px rgba(16, 43, 70, .16);
+    }
+    .product-visual::after {
+      content: "";
+      position: absolute;
+      right: -70px;
+      bottom: -110px;
+      width: 180px;
+      height: 180px;
+      border: 32px solid rgba(255, 255, 255, .08);
+      border-radius: 50%;
+    }
+    .product-visual.basic { background: linear-gradient(125deg, #63788a, #394e60); }
+    .product-visual.gold { background: linear-gradient(125deg, #b0914f, #66502a); }
+    .product-visual.premium { background: linear-gradient(125deg, #2d6492, #173b60); }
+    .product-visual.world { background: linear-gradient(125deg, #1d6669, #163642); }
+    .product-visual.elite { background: linear-gradient(125deg, #5e587c, #302f4d); }
+    .product-visual.business { background: linear-gradient(125deg, #55766c, #29423d); }
+    .product-card-top, .product-card-bottom {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .product-card-top { font-size: 11px; font-weight: 850; letter-spacing: .5px; }
+    .product-chip {
+      width: 34px;
+      height: 25px;
+      margin-top: 22px;
+      border: 1px solid rgba(255, 255, 255, .45);
+      border-radius: 6px;
+      background: linear-gradient(135deg, #f7dfa0, #c0a05a);
+    }
+    .product-card-bottom {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 14px;
+      font-size: 10px;
+      letter-spacing: 1px;
+    }
+    .product-details { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 5px 14px 14px; }
+    .product-details strong { display: block; font-size: 13px; }
+    .product-details span { display: block; margin-top: 2px; color: var(--muted); font-size: 11px; }
+    .product-price { color: var(--ink); font-size: 16px; font-weight: 850; white-space: nowrap; }
+    .product-price small { display: block; color: var(--muted); font-size: 9px; font-weight: 700; text-align: right; }
+
     footer {
       display: flex;
       justify-content: space-between;
@@ -288,6 +364,7 @@
     @media (max-width: 860px) {
       .dashboard-grid { grid-template-columns: 1fr; }
       .activity { grid-column: auto; }
+      .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 640px) {
       .shell { display: block; }
@@ -315,6 +392,7 @@
       .balance-actions { grid-template-columns: 1fr 1fr; }
       .balance-actions button { width: 100%; }
       .quick-actions { padding-inline: 14px; }
+      .card-grid { grid-template-columns: 1fr; }
       footer { margin-inline: 18px; }
     }
   </style>
@@ -384,7 +462,7 @@
               <div class="quick-actions">
                 <button class="action" type="button"><span class="action-icon">＋</span><span>New payment</span></button>
                 <button class="action" type="button"><span class="action-icon">↓</span><span>Request</span></button>
-                <button class="action" type="button" id="cards"><span class="action-icon">▰</span><span>Cards</span></button>
+                <button class="action" type="button"><span class="action-icon">▰</span><span>Cards</span></button>
               </div>
             </section>
             <section class="card" aria-labelledby="limit-title">
@@ -397,6 +475,63 @@
               </div>
             </section>
           </aside>
+
+          <section class="card cards-section" id="cards" aria-labelledby="cards-title">
+            <div class="card-header">
+              <h3 id="cards-title">Business cards</h3>
+              <button class="text-link" type="button">Order a card</button>
+            </div>
+            <div class="card-grid">
+              <article class="product-card">
+                <div class="product-visual basic">
+                  <div class="product-card-top"><span>GLOBAL BUSINESS PAY</span><span>GBP</span></div>
+                  <div class="product-chip"></div>
+                  <div class="product-card-bottom"><span>•••• 4821</span><span>BASIC</span></div>
+                </div>
+                <div class="product-details"><div><strong>Basic</strong><span>Everyday business spending</span></div><div class="product-price">£25<small>one-time</small></div></div>
+              </article>
+              <article class="product-card">
+                <div class="product-visual gold">
+                  <div class="product-card-top"><span>GLOBAL BUSINESS PAY</span><span>GBP</span></div>
+                  <div class="product-chip"></div>
+                  <div class="product-card-bottom"><span>•••• 4821</span><span>GOLD</span></div>
+                </div>
+                <div class="product-details"><div><strong>Gold</strong><span>Rewards and travel benefits</span></div><div class="product-price">£50<small>one-time</small></div></div>
+              </article>
+              <article class="product-card">
+                <div class="product-visual premium">
+                  <div class="product-card-top"><span>GLOBAL BUSINESS PAY</span><span>GBP</span></div>
+                  <div class="product-chip"></div>
+                  <div class="product-card-bottom"><span>•••• 4821</span><span>PREMIUM</span></div>
+                </div>
+                <div class="product-details"><div><strong>Premium</strong><span>Higher limits and support</span></div><div class="product-price">£75<small>one-time</small></div></div>
+              </article>
+              <article class="product-card">
+                <div class="product-visual world">
+                  <div class="product-card-top"><span>GLOBAL BUSINESS PAY</span><span>GBP</span></div>
+                  <div class="product-chip"></div>
+                  <div class="product-card-bottom"><span>•••• 4821</span><span>WORLD</span></div>
+                </div>
+                <div class="product-details"><div><strong>World</strong><span>International purchasing</span></div><div class="product-price">£100<small>one-time</small></div></div>
+              </article>
+              <article class="product-card">
+                <div class="product-visual elite">
+                  <div class="product-card-top"><span>GLOBAL BUSINESS PAY</span><span>GBP</span></div>
+                  <div class="product-chip"></div>
+                  <div class="product-card-bottom"><span>•••• 4821</span><span>ELITE</span></div>
+                </div>
+                <div class="product-details"><div><strong>Elite</strong><span>Priority service and perks</span></div><div class="product-price">£150<small>one-time</small></div></div>
+              </article>
+              <article class="product-card">
+                <div class="product-visual business">
+                  <div class="product-card-top"><span>GLOBAL BUSINESS PAY</span><span>GBP</span></div>
+                  <div class="product-chip"></div>
+                  <div class="product-card-bottom"><span>•••• 4821</span><span>BUSINESS</span></div>
+                </div>
+                <div class="product-details"><div><strong>Business</strong><span>Complete team controls</span></div><div class="product-price">£200<small>one-time</small></div></div>
+              </article>
+            </div>
+          </section>
 
           <section class="card activity" id="activity" aria-labelledby="activity-title">
             <div class="card-header">
