@@ -3,24 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Public demo dashboard for GBP card activation and business tools.">
-  <meta name="theme-color" content="#102a43">
-  <title>GBP Card Activation | Global Business Pay Demo</title>
+  <meta name="description" content="GBP Card Activation Centre - begin your card activation request and connect with customer support.">
+  <meta name="theme-color" content="#12372f">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%2312372f%22/><text x=%2232%22 y=%2241%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-size=%2222%22 font-weight=%22700%22 fill=%22%23d4b46a%22>GBP</text></svg>">
+  <title>GBP Card Activation Centre</title>
   <style>
     :root {
-      color-scheme: light;
-      --navy: #102a43;
-      --navy-2: #173f5f;
-      --ink: #18354a;
-      --muted: #718294;
-      --line: #e5ebef;
+      --navy: #12372f;
+      --navy-light: #1d4e43;
       --green: #18846a;
-      --green-soft: #e8f6f1;
-      --blue-soft: #edf3fb;
-      --gold: #d9b55d;
-      --page: #f4f7f8;
+      --gold: #d4b46a;
+      --ink: #1d302b;
+      --muted: #687b75;
+      --line: #dde7e3;
+      --page: #f3f6f5;
       --white: #fff;
-      --shadow: 0 8px 26px rgba(30, 55, 90, .06);
+      --shadow: 0 10px 30px rgba(27, 62, 52, .08);
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -32,242 +30,468 @@
       font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       line-height: 1.5;
     }
-    button { font: inherit; }
-    button:focus-visible, a:focus-visible { outline: 3px solid #78a5d5; outline-offset: 3px; }
-    .shell { min-height: 100vh; display: grid; grid-template-columns: 238px minmax(0, 1fr); }
+    button, input, select, textarea { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    :focus-visible { outline: 3px solid rgba(212, 180, 106, .75); outline-offset: 3px; }
+    .shell { min-height: 100vh; display: grid; grid-template-columns: 250px minmax(0, 1fr); }
     .sidebar {
-      position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column;
-      padding: 27px 18px 20px; background: var(--navy); color: #cbd7e3;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 28px 18px 20px;
+      background: var(--navy);
+      color: #d5e3df;
     }
-    .brand { display: flex; align-items: center; gap: 11px; min-height: 48px; margin: 0 7px 29px; color: white; font-weight: 800; }
-    .brand-mark { width: 43px; height: 43px; display: grid; place-items: center; border-radius: 12px; background: #65bfa2; color: white; font-size: 15px; box-shadow: 0 8px 18px rgba(0,0,0,.16); }
-    .brand-name { font-size: 15px; line-height: 1.15; }
-    .brand-name small { display: block; margin-top: 5px; color: #a8bac9; font-size: 9px; font-weight: 700; letter-spacing: 1.4px; }
-    .nav { display: grid; gap: 6px; }
-    .nav a { min-height: 47px; display: flex; align-items: center; gap: 12px; padding: 0 13px; border-radius: 10px; color: #b9c7d3; text-decoration: none; font-size: 14px; font-weight: 700; }
-    .nav a.active, .nav a:hover { color: white; background: rgba(101,191,162,.16); }
-    .nav a.active { box-shadow: inset 3px 0 #65bfa2; }
-    .nav-icon { width: 20px; text-align: center; font-size: 18px; }
-    .demo-note { margin-top: auto; padding: 13px; border: 1px solid rgba(255,255,255,.13); border-radius: 11px; color: #cbd7e3; font-size: 11px; }
-    .demo-note strong { display: block; margin-bottom: 4px; color: white; font-size: 12px; }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-height: 48px;
+      margin: 0 7px 30px;
+      color: white;
+      text-decoration: none;
+      font-weight: 800;
+    }
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold), #ead59c);
+      color: var(--navy);
+      font-size: 13px;
+      letter-spacing: .5px;
+    }
+    .brand-name { font-size: 15px; line-height: 1.2; }
+    .brand-name small {
+      display: block;
+      margin-top: 5px;
+      color: #aec3bd;
+      font-size: 9px;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+    }
+    .nav { display: grid; gap: 7px; }
+    .nav a {
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 13px;
+      border-radius: 10px;
+      color: #bed0cb;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .nav a.active, .nav a:hover { color: white; background: rgba(212, 180, 106, .12); }
+    .nav a.active { box-shadow: inset 3px 0 var(--gold); }
+    .nav-icon { width: 20px; text-align: center; font-size: 17px; }
+    .support-card {
+      margin-top: auto;
+      padding: 15px;
+      border: 1px solid rgba(255, 255, 255, .12);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, .04);
+    }
+    .support-card strong { display: block; color: white; font-size: 12px; }
+    .support-card p { margin: 5px 0 11px; color: #aec3bd; font-size: 10px; }
+    .support-card a {
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      border-radius: 8px;
+      background: #25d366;
+      color: #071e15;
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 850;
+    }
     .main { min-width: 0; }
-    .topbar { height: 76px; position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; padding: 0 42px; background: rgba(255,255,255,.97); border-bottom: 1px solid var(--line); backdrop-filter: blur(12px); }
+    .topbar {
+      height: 76px;
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 42px;
+      background: rgba(255, 255, 255, .97);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+    }
     .topbar h1 { margin: 0; font-size: 17px; letter-spacing: -.3px; }
-    .top-actions { display: flex; align-items: center; gap: 10px; }
-    .demo-pill, .status-pill { display: inline-flex; align-items: center; gap: 7px; padding: 6px 10px; border-radius: 999px; background: var(--green-soft); color: #176d58; font-size: 11px; font-weight: 800; }
-    .demo-pill::before, .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #35a27e; }
+    .secure-pill, .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border-radius: 999px;
+      background: #edf7f3;
+      color: #176d58;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .secure-pill { padding: 7px 10px; }
+    .secure-pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #35a27e; }
     .content { width: min(1380px, 100%); margin: auto; padding: 28px 42px 38px; }
-    .activation-banner { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 24px; padding: 23px 26px; border: 1px solid #cde5db; border-radius: 16px; background: linear-gradient(115deg,#eaf7f1,#f5faf7 70%,#edf6f5); box-shadow: var(--shadow); }
-    .eyebrow { margin: 0 0 5px; color: var(--green); font-size: 11px; font-weight: 850; letter-spacing: 1.2px; }
-    .activation-banner h2 { margin: 0; color: var(--navy); font-size: 22px; letter-spacing: -.5px; }
-    .activation-banner p { max-width: 680px; margin: 5px 0 0; color: #577064; font-size: 13px; }
-    .primary-button, .secondary-button, .small-button { min-height: 42px; padding: 0 16px; border: 0; border-radius: 9px; background: var(--navy); color: white; font-size: 12px; font-weight: 800; cursor: pointer; }
-    .primary-button:hover, .small-button:hover { background: var(--navy-2); }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(250px, .65fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+    .hero-copy, .hero-card, .panel {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+    .hero-copy {
+      min-height: 265px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 34px 38px;
+      background: linear-gradient(120deg, #12372f 0%, #1d4e43 78%, #286151 100%);
+      color: white;
+    }
+    .hero-copy::after {
+      content: "";
+      position: absolute;
+      width: 270px;
+      height: 270px;
+      right: -130px;
+      bottom: -175px;
+      border: 1px solid rgba(212, 180, 106, .32);
+      border-radius: 50%;
+      box-shadow: 0 0 0 38px rgba(212, 180, 106, .04), 0 0 0 76px rgba(212, 180, 106, .025);
+    }
+    .eyebrow {
+      margin: 0 0 8px;
+      color: #dfc77f;
+      font-size: 11px;
+      font-weight: 850;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+    .hero-copy h2 {
+      max-width: 620px;
+      margin: 0;
+      font-size: clamp(28px, 3vw, 42px);
+      line-height: 1.08;
+      letter-spacing: -1.3px;
+    }
+    .hero-copy p { max-width: 590px; margin: 13px 0 20px; color: #d3e1dd; font-size: 14px; }
+    .hero-actions { display: flex; gap: 10px; }
+    .primary-button, .secondary-button {
+      min-height: 43px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 9px;
+      padding: 0 16px;
+      font-size: 12px;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .primary-button { border: 0; background: var(--navy); color: white; }
+    .hero-copy .primary-button { background: #d4b46a; color: #18372f; }
+    .primary-button:hover { background: var(--navy-light); }
+    .hero-copy .primary-button:hover { background: #e1c77f; }
     .secondary-button { border: 1px solid var(--line); background: white; color: var(--ink); }
-    .secondary-button:hover { background: #f5f8fa; }
-    .welcome { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin: 24px 0 18px; }
-    .welcome h2 { margin: 0 0 3px; font-size: 27px; letter-spacing: -.7px; }
-    .welcome p { margin: 0; color: var(--muted); font-size: 13px; }
-    .date-pill { padding: 8px 12px; border: 1px solid var(--line); border-radius: 9px; background: white; color: var(--muted); font-size: 11px; white-space: nowrap; }
-    .summary-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 14px; margin-bottom: 18px; }
-    .summary-card, .panel { border: 1px solid var(--line); border-radius: 14px; background: white; box-shadow: var(--shadow); }
-    .summary-card { min-height: 112px; padding: 16px 18px; }
-    .summary-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; color: var(--muted); font-size: 11px; font-weight: 700; }
-    .summary-icon { width: 31px; height: 31px; display: grid; place-items: center; border-radius: 9px; background: var(--blue-soft); color: #3d7197; font-size: 15px; }
-    .summary-card strong { display: block; margin-top: 8px; color: var(--navy); font-size: 18px; }
-    .summary-card small { color: var(--muted); font-size: 10px; }
-    .dashboard-grid { display: grid; grid-template-columns: minmax(0,1.35fr) minmax(290px,.85fr); gap: 16px; }
-    .panel-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 17px 19px 13px; }
-    .panel-header h3 { margin: 0; font-size: 14px; }
-    .subtle { color: var(--muted); font-size: 11px; }
-    .activation-panel { grid-column: 1 / -1; }
-    .activation-state { display: flex; align-items: center; gap: 8px; padding: 0 19px 13px; }
-    .steps { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 11px; padding: 0 19px 18px; }
-    .step { min-height: 103px; padding: 13px; border: 1px solid var(--line); border-radius: 11px; background: #fbfcfd; }
-    .step-number { width: 24px; height: 24px; display: grid; place-items: center; margin-bottom: 8px; border-radius: 50%; background: var(--blue-soft); color: #3d7197; font-size: 11px; font-weight: 850; }
+    .secondary-button:hover { background: #f5f8f7; }
+    .hero-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px;
+      background: linear-gradient(145deg, #fff, #f7faf8);
+    }
+    .card-label { color: var(--muted); font-size: 11px; font-weight: 800; }
+    .card-preview {
+      min-height: 155px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      margin: 20px 0;
+      padding: 18px;
+      border-radius: 15px;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(255,255,255,.13) 0 38px, transparent 39px),
+        linear-gradient(125deg, #173f35, #2e6757);
+      color: white;
+      box-shadow: 0 16px 30px rgba(18, 55, 47, .18);
+    }
+    .card-preview-top { display: flex; justify-content: space-between; align-items: center; }
+    .card-preview-name { font-size: 12px; font-weight: 850; }
+    .card-preview-chip { width: 34px; height: 25px; border-radius: 6px; background: linear-gradient(135deg, #d9bd74, #f0dda4); }
+    .card-preview-bottom { display: flex; justify-content: space-between; align-items: flex-end; }
+    .card-preview-bottom strong { font-size: 16px; letter-spacing: 2px; }
+    .card-preview-bottom span { color: #cfe1da; font-size: 9px; }
+    .hero-card p { margin: 0; color: var(--muted); font-size: 11px; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin: 26px 0 14px; }
+    .section-heading h2 { margin: 0 0 3px; font-size: 23px; letter-spacing: -.5px; }
+    .section-heading p { margin: 0; color: var(--muted); font-size: 12px; }
+    .grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(300px, .75fr); gap: 16px; }
+    .panel-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 20px 14px; }
+    .panel-header h3 { margin: 0; font-size: 15px; }
+    .subtle { color: var(--muted); font-size: 10px; }
+    .activation-form { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; padding: 0 20px 20px; }
+    .field { display: grid; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
+    label { color: var(--ink); font-size: 11px; font-weight: 800; }
+    input, select, textarea {
+      width: 100%;
+      min-height: 44px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: #fbfcfc;
+      color: var(--ink);
+      padding: 0 12px;
+      font-size: 12px;
+    }
+    textarea { min-height: 82px; resize: vertical; padding-top: 10px; }
+    input:focus, select:focus, textarea:focus { border-color: #87aa9f; background: white; outline: none; box-shadow: 0 0 0 3px rgba(24, 132, 106, .09); }
+    .form-actions { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 2px; }
+    .privacy-note { max-width: 420px; color: var(--muted); font-size: 9px; }
+    .steps { padding: 0 20px 20px; }
+    .step { display: grid; grid-template-columns: 34px minmax(0,1fr); gap: 11px; padding: 13px 0; border-top: 1px solid var(--line); }
+    .step:first-child { border-top: 0; }
+    .step-number {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #edf3f1;
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 850;
+    }
     .step strong { display: block; font-size: 12px; }
     .step p { margin: 3px 0 0; color: var(--muted); font-size: 10px; }
-    .panel-actions { display: flex; justify-content: flex-end; gap: 9px; padding: 0 19px 18px; }
-    .cards-panel, .activity-panel, .tools-panel { min-width: 0; }
-    .demo-card-list { display: grid; gap: 10px; padding: 0 18px 18px; }
-    .demo-card { display: flex; align-items: center; gap: 12px; padding: 12px; border: 1px solid var(--line); border-radius: 11px; }
-    .card-art { width: 58px; height: 39px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 7px; background: linear-gradient(125deg,#1d6669,#163642); color: white; font-size: 9px; font-weight: 850; letter-spacing: .5px; }
-    .card-info { min-width: 0; flex: 1; }
-    .card-info strong { display: block; font-size: 11px; }
-    .card-info span { display: block; color: var(--muted); font-size: 10px; }
-    .card-status { padding: 4px 7px; border-radius: 999px; background: var(--green-soft); color: #176d58; font-size: 9px; font-weight: 850; white-space: nowrap; }
-    .card-status.paused { background: #fff3dc; color: #896322; }
-    .card-controls { display: flex; justify-content: flex-end; padding: 0 18px 18px; }
-    .small-button { min-height: 34px; padding: 0 11px; font-size: 10px; }
-    .activity-list { padding: 0 18px 10px; }
-    .activity-row { display: grid; grid-template-columns: 34px minmax(0,1fr) auto; align-items: center; gap: 10px; padding: 11px 0; border-top: 1px solid var(--line); }
-    .activity-row:first-child { border-top: 0; }
-    .activity-icon { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 9px; background: #eef3f6; color: #52718a; font-size: 13px; font-weight: 850; }
-    .activity-name { font-size: 11px; font-weight: 800; }
-    .activity-meta { color: var(--muted); font-size: 9px; }
-    .activity-status { color: #176d58; font-size: 9px; font-weight: 800; }
-    .activity-status.pending { color: #896322; }
-    .activity-row[hidden] { display: none; }
-    .tool-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; padding: 0 18px 18px; }
-    .tool-button { min-height: 72px; display: flex; align-items: center; gap: 9px; padding: 11px; border: 1px solid var(--line); border-radius: 10px; background: #fbfcfd; color: var(--ink); text-align: left; cursor: pointer; }
-    .tool-button:hover { border-color: #bdcdd7; background: #f5f9fa; }
-    .tool-button span:first-child { width: 29px; height: 29px; display: grid; place-items: center; border-radius: 8px; background: var(--blue-soft); color: #3d7197; }
-    .tool-button strong { display: block; font-size: 10px; }
-    .tool-button small { color: var(--muted); font-size: 9px; }
-    .notice { margin-top: 16px; padding: 12px 14px; border: 1px solid #dfe8ec; border-radius: 10px; background: #f8fafb; color: #637587; font-size: 10px; }
-    footer { display: flex; justify-content: space-between; gap: 12px; margin-top: 22px; padding-top: 15px; border-top: 1px solid var(--line); color: #8796a5; font-size: 10px; }
-    dialog { width: min(440px,calc(100% - 32px)); padding: 0; border: 0; border-radius: 15px; color: var(--ink); box-shadow: 0 20px 70px rgba(16,42,67,.25); }
-    dialog::backdrop { background: rgba(16,42,67,.45); backdrop-filter: blur(2px); }
-    .dialog-body { padding: 23px; }
-    .dialog-body h2 { margin: 0 0 8px; font-size: 19px; }
-    .dialog-body p { margin: 0; color: var(--muted); font-size: 13px; }
-    .dialog-actions { display: flex; justify-content: flex-end; gap: 9px; margin-top: 20px; }
-    .toast { position: fixed; right: 24px; bottom: 24px; z-index: 20; max-width: min(380px,calc(100vw - 32px)); padding: 13px 16px; border-radius: 10px; background: var(--navy); color: white; box-shadow: var(--shadow); font-size: 12px; }
+    .support-panel { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 18px; padding: 20px; }
+    .support-panel h3 { margin: 0 0 4px; font-size: 15px; }
+    .support-panel p { margin: 0; color: var(--muted); font-size: 11px; }
+    .whatsapp-button { background: #25d366; color: #071e15; border: 0; }
+    .whatsapp-button:hover { background: #44df7e; }
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 22px;
+      padding-top: 15px;
+      border-top: 1px solid var(--line);
+      color: #87988f;
+      font-size: 10px;
+    }
+    .toast {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 20;
+      max-width: min(380px, calc(100vw - 32px));
+      padding: 13px 16px;
+      border-radius: 10px;
+      background: var(--navy);
+      color: white;
+      box-shadow: var(--shadow);
+      font-size: 12px;
+    }
     .toast[hidden] { display: none; }
     @media (max-width: 1050px) {
       .shell { grid-template-columns: 76px minmax(0,1fr); }
-      .sidebar { align-items: center; padding: 24px 12px; }
-      .brand { margin: 0 0 25px; }
-      .brand-name, .nav a span:last-child, .demo-note { display: none; }
+      .sidebar { align-items: center; padding-inline: 12px; }
+      .brand { margin-inline: 0; }
+      .brand-name, .nav a span:last-child, .support-card { display: none; }
       .nav a { width: 52px; justify-content: center; padding: 0; }
     }
     @media (max-width: 860px) {
       .content { padding-inline: 25px; }
       .topbar { padding-inline: 25px; }
-      .summary-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
-      .dashboard-grid { grid-template-columns: 1fr; }
-      .activation-panel { grid-column: auto; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-card { display: none; }
+      .grid { grid-template-columns: 1fr; }
+      .support-panel { grid-column: auto; }
     }
     @media (max-width: 640px) {
       .shell { display: block; }
-      .sidebar { position: fixed; z-index: 10; inset: auto 0 0; height: 64px; padding: 7px 12px; flex-direction: row; }
-      .brand, .demo-note { display: none; }
+      .sidebar {
+        position: fixed;
+        z-index: 10;
+        inset: auto 0 0;
+        height: 64px;
+        padding: 7px 12px;
+        flex-direction: row;
+      }
+      .brand { display: none; }
       .nav { width: 100%; grid-template-columns: repeat(4,1fr); }
       .nav a { width: auto; min-height: 50px; }
-      .topbar { height: 64px; padding: 0 16px; }
+      .topbar { height: 64px; padding-inline: 16px; }
       .topbar h1 { font-size: 14px; }
-      .demo-pill { padding: 5px 7px; font-size: 9px; }
+      .secure-pill { padding: 6px 8px; font-size: 9px; }
       .content { padding: 18px 15px 86px; }
-      .activation-banner { grid-template-columns: 1fr; gap: 14px; padding: 19px; }
-      .activation-banner h2 { font-size: 19px; }
-      .activation-banner .primary-button { justify-self: start; }
-      .welcome { align-items: flex-start; margin-top: 21px; }
-      .welcome h2 { font-size: 23px; }
-      .date-pill { display: none; }
-      .summary-grid { gap: 9px; }
-      .summary-card { min-height: 104px; padding: 13px; }
-      .steps { grid-template-columns: 1fr; }
-      .step { min-height: 0; }
-      .panel-actions { flex-wrap: wrap; }
+      .hero-copy { min-height: 280px; padding: 27px 22px; }
+      .hero-copy h2 { font-size: 30px; }
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .hero-actions a { width: 100%; }
+      .section-heading { align-items: flex-start; }
+      .activation-form { grid-template-columns: 1fr; }
+      .field.full, .form-actions { grid-column: auto; }
+      .form-actions { align-items: stretch; flex-direction: column; }
+      .form-actions .primary-button { width: 100%; }
+      .support-panel { grid-template-columns: 1fr; }
+      .support-panel a { width: 100%; }
       footer { flex-direction: column; }
       .toast { right: 16px; bottom: 78px; }
     }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; } }
   </style>
 </head>
 <body>
   <div class="shell">
     <aside class="sidebar">
-      <div class="brand"><span class="brand-mark" aria-hidden="true">GBP</span><span class="brand-name">Global Business Pay<small>PUBLIC DEMO</small></span></div>
+      <a class="brand" href="#overview" aria-label="GBP Card Activation Centre home">
+        <span class="brand-mark" aria-hidden="true">GBP</span>
+        <span class="brand-name">Card Activation<small>Customer Centre</small></span>
+      </a>
       <nav class="nav" aria-label="Main navigation">
         <a class="active" href="#overview"><span class="nav-icon" aria-hidden="true">⌂</span><span>Overview</span></a>
         <a href="#activation"><span class="nav-icon" aria-hidden="true">✓</span><span>Activation</span></a>
-        <a href="#cards"><span class="nav-icon" aria-hidden="true">▰</span><span>Cards</span></a>
-        <a href="#activity"><span class="nav-icon" aria-hidden="true">↻</span><span>Activity</span></a>
+        <a href="#process"><span class="nav-icon" aria-hidden="true">▣</span><span>Process</span></a>
+        <a href="#support"><span class="nav-icon" aria-hidden="true">?</span><span>Support</span></a>
       </nav>
-      <div class="demo-note"><strong>Public demo workspace</strong>Sample interface only. No personal account data or live financial services are connected.</div>
+      <div class="support-card">
+        <strong>Need assistance?</strong>
+        <p>Speak directly with our customer support team.</p>
+        <a href="https://wa.me/2348168357375" target="_blank" rel="noopener">Chat on WhatsApp</a>
+      </div>
     </aside>
 
     <main class="main" id="overview">
       <header class="topbar">
-        <h1>GBP Card Activation</h1>
-        <div class="top-actions"><span class="demo-pill">Sample workspace</span></div>
+        <h1>GBP Card Activation Centre</h1>
+        <span class="secure-pill">Customer support available</span>
       </header>
 
       <div class="content">
-        <section class="activation-banner" aria-labelledby="activation-banner-title">
-          <div>
-            <p class="eyebrow">GBP CARD ACTIVATION</p>
-            <h2 id="activation-banner-title">Set up your business card</h2>
-            <p>Explore the sample activation flow and card controls. This public demo does not issue or activate a real card.</p>
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero-copy">
+            <p class="eyebrow">Card activation assistance</p>
+            <h2 id="hero-title">Activate with confidence.</h2>
+            <p>Start your activation request and receive clear guidance from our customer support team.</p>
+            <div class="hero-actions">
+              <a class="primary-button" href="#activation">Start activation request</a>
+              <a class="secondary-button" href="https://wa.me/2348168357375" target="_blank" rel="noopener">Contact support</a>
+            </div>
           </div>
-          <button class="primary-button" type="button" data-action="activation">Start demo activation</button>
+          <aside class="hero-card" aria-label="GBP card preview">
+            <span class="card-label">GBP BUSINESS CARD</span>
+            <div class="card-preview" aria-hidden="true">
+              <div class="card-preview-top"><span class="card-preview-name">CUSTOMER CARD</span><span class="card-preview-chip"></span></div>
+              <div class="card-preview-bottom"><strong>•••• ••••</strong><span>GBP</span></div>
+            </div>
+            <p>Do not share your PIN, CVV or full card number by web form.</p>
+          </aside>
         </section>
 
-        <section class="welcome" aria-label="Welcome">
-          <div><h2>Welcome, Donald</h2><p>Your sample business workspace at a glance. No account balances are shown.</p></div>
-          <span class="date-pill" id="today-date"></span>
-        </section>
+        <div class="section-heading">
+          <div>
+            <h2>Card activation request</h2>
+            <p>Complete the request to prepare a support conversation.</p>
+          </div>
+          <span class="subtle" id="today-date"></span>
+        </div>
 
-        <section class="summary-grid" aria-label="Workspace summary">
-          <article class="summary-card"><div class="summary-top"><span>Card activation</span><span class="summary-icon" aria-hidden="true">✓</span></div><strong id="summary-activation">Ready to start</strong><small>Demo activation flow</small></article>
-          <article class="summary-card"><div class="summary-top"><span>Team cards</span><span class="summary-icon" aria-hidden="true">▰</span></div><strong>2 demo cards</strong><small>Sample card controls</small></article>
-          <article class="summary-card"><div class="summary-top"><span>Recent activity</span><span class="summary-icon" aria-hidden="true">↻</span></div><strong>4 updates</strong><small>Example workspace events</small></article>
-          <article class="summary-card"><div class="summary-top"><span>Workspace status</span><span class="summary-icon" aria-hidden="true">●</span></div><strong>Demo mode</strong><small>No live account connected</small></article>
-        </section>
+        <div class="grid">
+          <section class="panel" id="activation" aria-labelledby="activation-title">
+            <div class="panel-header">
+              <h3 id="activation-title">Customer details</h3>
+              <span class="subtle">Secure WhatsApp handoff</span>
+            </div>
+            <form class="activation-form" id="activation-form">
+              <div class="field">
+                <label for="customer-name">Full name</label>
+                <input id="customer-name" name="name" autocomplete="name" placeholder="Enter your full name" required>
+              </div>
+              <div class="field">
+                <label for="customer-phone">Phone number</label>
+                <input id="customer-phone" name="phone" type="tel" autocomplete="tel" placeholder="+44..." required>
+              </div>
+              <div class="field">
+                <label for="card-type">Card type</label>
+                <select id="card-type" name="cardType" required>
+                  <option value="" selected disabled>Select card type</option>
+                  <option>Physical GBP card</option>
+                  <option>Virtual GBP card</option>
+                  <option>Business GBP card</option>
+                  <option>Card replacement</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="request-type">Request</label>
+                <select id="request-type" name="requestType" required>
+                  <option value="" selected disabled>Select a request</option>
+                  <option>New card activation</option>
+                  <option>Replacement card activation</option>
+                  <option>Activation problem</option>
+                  <option>Card support enquiry</option>
+                </select>
+              </div>
+              <div class="field full">
+                <label for="customer-note">Additional information</label>
+                <textarea id="customer-note" name="note" maxlength="500" placeholder="Briefly describe the issue. Do not include PIN, CVV or full card number."></textarea>
+              </div>
+              <div class="form-actions">
+                <span class="privacy-note">Never enter passwords, PINs, CVV codes or full card numbers on this page.</span>
+                <button class="primary-button" type="submit">Continue on WhatsApp</button>
+              </div>
+            </form>
+          </section>
 
-        <div class="dashboard-grid">
-          <section class="panel activation-panel" id="activation" aria-labelledby="activation-title">
-            <div class="panel-header"><h3 id="activation-title">Card activation checklist</h3><span class="subtle" id="activation-progress">0 of 3 steps complete</span></div>
-            <div class="activation-state"><span class="status-pill"><span class="status-dot" aria-hidden="true"></span><span id="activation-status">Demo flow not started</span></span><span class="subtle">No card details needed</span></div>
+          <section class="panel" id="process" aria-labelledby="process-title">
+            <div class="panel-header">
+              <h3 id="process-title">Activation process</h3>
+              <span class="subtle">Simple &amp; guided</span>
+            </div>
             <div class="steps">
-              <div class="step"><span class="step-number">1</span><strong>Review the demo</strong><p>See how the activation flow is organized.</p></div>
-              <div class="step"><span class="step-number">2</span><strong>Choose a card type</strong><p>Explore virtual and team card controls.</p></div>
-              <div class="step"><span class="step-number">3</span><strong>Complete demo activation</strong><p>Try the simulated confirmation safely.</p></div>
-            </div>
-            <div class="panel-actions"><button class="secondary-button" type="button" data-action="help">How this demo works</button><button class="primary-button" id="complete-activation" type="button">Complete demo activation</button></div>
-          </section>
-
-          <section class="panel cards-panel" id="cards" aria-labelledby="cards-title">
-            <div class="panel-header"><h3 id="cards-title">Business cards</h3><span class="subtle">Sample controls</span></div>
-            <div class="demo-card-list">
-              <article class="demo-card"><div class="card-art" aria-hidden="true">GBP</div><div class="card-info"><strong>Virtual team card</strong><span>Sample card · No number displayed</span></div><span class="card-status" id="virtual-status">Active demo</span></article>
-              <article class="demo-card"><div class="card-art" aria-hidden="true">GBP</div><div class="card-info"><strong>Physical business card</strong><span>Sample card · Not issued</span></div><span class="card-status">Demo only</span></article>
-            </div>
-            <div class="card-controls"><button class="secondary-button" id="toggle-card" type="button">Freeze demo card</button></div>
-          </section>
-
-          <section class="panel tools-panel" id="payments" aria-labelledby="tools-title">
-            <div class="panel-header"><h3 id="tools-title">Business tools</h3><span class="subtle">Interactive preview</span></div>
-            <div class="tool-list">
-              <button class="tool-button" type="button" data-action="payments"><span aria-hidden="true">⇄</span><span><strong>Payments</strong><small>Preview payment tools</small></span></button>
-              <button class="tool-button" type="button" data-action="team"><span aria-hidden="true">♙</span><span><strong>Team access</strong><small>Manage sample roles</small></span></button>
-              <button class="tool-button" type="button" data-action="reports"><span aria-hidden="true">▤</span><span><strong>Reports</strong><small>View a demo summary</small></span></button>
-              <button class="tool-button" type="button" data-action="support"><span aria-hidden="true">?</span><span><strong>Help centre</strong><small>Learn about this demo</small></span></button>
+              <div class="step"><span class="step-number">1</span><div><strong>Submit your request</strong><p>Share only the basic details needed to begin.</p></div></div>
+              <div class="step"><span class="step-number">2</span><div><strong>Contact customer support</strong><p>Your details open in a WhatsApp conversation.</p></div></div>
+              <div class="step"><span class="step-number">3</span><div><strong>Complete verification</strong><p>Follow the support team's secure guidance.</p></div></div>
             </div>
           </section>
 
-          <section class="panel activity-panel" id="activity" aria-labelledby="activity-title">
-            <div class="panel-header"><h3 id="activity-title">Workspace activity</h3><button class="secondary-button" id="view-all" type="button" style="min-height:32px;padding:0 10px;font-size:10px">View all</button></div>
-            <div class="activity-list" id="activity-list">
-              <div class="activity-row"><span class="activity-icon" aria-hidden="true">✓</span><div><div class="activity-name">Demo workspace created</div><div class="activity-meta">Sample event · Today</div></div><span class="activity-status">Complete</span></div>
-              <div class="activity-row"><span class="activity-icon" aria-hidden="true">▰</span><div><div class="activity-name">Virtual team card added</div><div class="activity-meta">Sample card · Today</div></div><span class="activity-status">Active</span></div>
-              <div class="activity-row"><span class="activity-icon" aria-hidden="true">↻</span><div><div class="activity-name">Card settings reviewed</div><div class="activity-meta">Sample event · Yesterday</div></div><span class="activity-status">Complete</span></div>
-              <div class="activity-row" hidden><span class="activity-icon" aria-hidden="true">＋</span><div><div class="activity-name">Team member invited</div><div class="activity-meta">Sample event · 12 Dec</div></div><span class="activity-status pending">Pending</span></div>
-              <div class="activity-row" hidden><span class="activity-icon" aria-hidden="true">⚙</span><div><div class="activity-name">Workspace preferences updated</div><div class="activity-meta">Sample event · 10 Dec</div></div><span class="activity-status">Complete</span></div>
+          <section class="panel support-panel" id="support" aria-labelledby="support-title">
+            <div>
+              <h3 id="support-title">Speak with customer support</h3>
+              <p>Available for card activation requests and general account assistance.</p>
             </div>
+            <a class="primary-button whatsapp-button" href="https://wa.me/2348168357375" target="_blank" rel="noopener">Chat on WhatsApp</a>
           </section>
         </div>
 
-        <div class="notice"><strong>Demo disclaimer:</strong> This public dashboard is a front-end demonstration. Names, cards, statuses and activity are sample content only; there are no live accounts, balances, transactions, payments, card issuance or activation services.</div>
-        <footer><span>© <span id="year"></span> Global Business Pay · Demo interface</span><span>Public sample workspace · No personal financial data</span></footer>
+        <footer>
+          <span>© <span id="year"></span> GBP Card Activation Centre</span>
+          <span>Customer support: +234 816 835 7375</span>
+        </footer>
       </div>
     </main>
   </div>
 
-  <dialog id="demo-dialog" aria-labelledby="dialog-title">
-    <div class="dialog-body"><h2 id="dialog-title">Demo only</h2><p id="dialog-message">This action is a preview. No account, payment or card service is connected.</p><div class="dialog-actions"><button class="secondary-button" id="dialog-close" type="button">Close</button><button class="primary-button" id="dialog-confirm" type="button" hidden>Simulate activation</button></div></div>
-  </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <script>
-    const dialog = document.querySelector('#demo-dialog');
-    const dialogMessage = document.querySelector('#dialog-message');
-    const dialogConfirm = document.querySelector('#dialog-confirm');
+    const form = document.querySelector('#activation-form');
     const toast = document.querySelector('#toast');
     let toastTimer;
-    let activated = false;
-    let cardFrozen = false;
 
     function showToast(message) {
       toast.textContent = message;
@@ -276,62 +500,23 @@
       toastTimer = setTimeout(() => { toast.hidden = true; }, 3200);
     }
 
-    function openDemoDialog(message, canActivate = false) {
-      dialogMessage.textContent = message;
-      dialogConfirm.hidden = !canActivate;
-      if (typeof dialog.showModal === 'function') dialog.showModal();
-      else showToast(message);
-    }
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
 
-    document.querySelectorAll('[data-action]').forEach((button) => {
-      button.addEventListener('click', () => {
-        const action = button.dataset.action;
-        if (action === 'activation') {
-          document.querySelector('#activation').scrollIntoView({ behavior: 'smooth', block: 'center' });
-          openDemoDialog('This safe simulation does not request card details or connect to a real issuer. You can try the demo confirmation.', true);
-        } else if (action === 'help') {
-          openDemoDialog('This public dashboard uses sample content. Buttons preview interface behavior only; do not enter or share payment or card information.');
-        } else {
-          const labels = { payments: 'Payment tools are shown for preview only. No money can be sent or received.', team: 'Team access is a sample interface. No invitations or account changes will be sent.', reports: 'Reports are not connected to financial data in this demo.', support: 'This is a public interface demo, not a financial service or support portal.' };
-          openDemoDialog(labels[action] || 'This feature is available as a visual demo only.');
-        }
-      });
-    });
+      const data = new FormData(form);
+      const message = [
+        'Hello, I would like to make a GBP card activation request.',
+        '',
+        `Name: ${data.get('name')}`,
+        `Phone: ${data.get('phone')}`,
+        `Card type: ${data.get('cardType')}`,
+        `Request: ${data.get('requestType')}`,
+        `Additional information: ${data.get('note') || 'None'}`
+      ].join('\n');
 
-    document.querySelector('#complete-activation').addEventListener('click', () => {
-      openDemoDialog('Confirm the simulated activation? This only changes the demo screen. No real card will be activated or issued.', true);
-    });
-
-    dialogConfirm.addEventListener('click', () => {
-      activated = true;
-      document.querySelector('#activation-status').textContent = 'Demo activation complete';
-      document.querySelector('#activation-progress').textContent = '3 of 3 steps complete';
-      document.querySelector('#summary-activation').textContent = 'Demo complete';
-      document.querySelectorAll('.step-number').forEach((step) => { step.textContent = '✓'; step.style.background = 'var(--green-soft)'; step.style.color = 'var(--green)'; });
-      dialog.close();
-      showToast('Demo activation complete. No real card was activated.');
-    });
-
-    document.querySelector('#dialog-close').addEventListener('click', () => dialog.close());
-    dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
-
-    document.querySelector('#toggle-card').addEventListener('click', (event) => {
-      cardFrozen = !cardFrozen;
-      const status = document.querySelector('#virtual-status');
-      status.textContent = cardFrozen ? 'Paused demo' : 'Active demo';
-      status.classList.toggle('paused', cardFrozen);
-      event.currentTarget.textContent = cardFrozen ? 'Unfreeze demo card' : 'Freeze demo card';
-      showToast(cardFrozen ? 'Demo card paused. No real card controls changed.' : 'Demo card resumed. No real card controls changed.');
-    });
-
-    document.querySelector('#view-all').addEventListener('click', (event) => {
-      const hiddenRows = document.querySelectorAll('#activity-list .activity-row[hidden]');
-      const expand = hiddenRows.length > 0;
-      document.querySelectorAll('#activity-list .activity-row').forEach((row) => { row.hidden = !expand && row.dataset.initial !== 'true'; });
-      if (!document.querySelector('#activity-list .activity-row[data-initial="true"]')) {
-        document.querySelectorAll('#activity-list .activity-row').forEach((row, index) => { if (index < 3) row.dataset.initial = 'true'; });
-      }
-      event.currentTarget.textContent = expand ? 'Show less' : 'View all';
+      showToast('Opening WhatsApp with your activation request...');
+      window.open(`https://wa.me/2348168357375?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
     });
 
     document.querySelectorAll('.nav a').forEach((link) => {
@@ -340,7 +525,9 @@
         link.classList.add('active');
       });
     });
-    document.querySelector('#today-date').textContent = new Intl.DateTimeFormat(undefined, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date());
+
+    document.querySelector('#today-date').textContent =
+      new Intl.DateTimeFormat(undefined, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date());
     document.querySelector('#year').textContent = new Date().getFullYear();
   </script>
 </body>
